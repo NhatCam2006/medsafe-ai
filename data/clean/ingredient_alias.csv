@@ -1,0 +1,1110 @@
+vn_name_norm,ddinter_drug_name,ddinter_id,match_method
+abacavir,Abacavir,DDInter1,exact
+abemaciclib,Abemaciclib,DDInter7,exact
+abiraterone,Abiraterone,DDInter8,exact
+acalabrutinib,Acalabrutinib,DDInter9,exact
+acarbose,Acarbose,DDInter11,exact
+acenocoumarol,Acenocoumarol,DDInter13,exact
+acetaminophen,Acetaminophen,DDInter14,exact
+acetazolamid,Acetazolamide,DDInter15,suffix_e
+acetylcystein,Acetylcysteine,DDInter19,suffix_e
+acetylcysteine,Acetylcysteine,DDInter19,exact
+acetylsalicylic acid,Acetylsalicylic acid,DDInter20,exact
+acid acetylsalicylic,Acetylsalicylic acid,DDInter20,builtin_dict
+acid alendronic,Alendronic acid,DDInter42,acid_swap
+acid ascorbic,Ascorbic acid,DDInter124,builtin_dict
+acid azelaic,Azelaic acid,DDInter151,acid_swap
+acid citric,Citric acid,DDInter390,acid_swap
+acid clavulanic,Clavulanic acid,DDInter394,builtin_dict
+acid folic,Folic acid,DDInter771,builtin_dict
+acid gadopentetic,Gadopentetic acid,DDInter796,acid_swap
+acid gadoteric,Gadoteric acid,DDInter797,acid_swap
+acid glutamic,Glutamic acid,DDInter830,acid_swap
+acid lactic,Lactic acid,DDInter1015,acid_swap
+acid mefenamic,Mefenamic acid,DDInter1139,acid_swap
+acid mycophenolic,Mycophenolic acid,DDInter1252,acid_swap
+acid nalidixic,Nalidixic acid,DDInter1259,acid_swap
+acid tranexamic,Tranexamic acid,DDInter1844,acid_swap
+acid ursodeoxycholic,Ursodeoxycholic acid,DDInter1906,acid_swap
+acid valproic,Valproic acid,DDInter1913,acid_swap
+acid zoledronic,Zoledronic acid,DDInter1968,acid_swap
+acitretin,Acitretin,DDInter21,exact
+acrivastin,Acrivastine,DDInter23,suffix_e
+acrivastine,Acrivastine,DDInter23,exact
+activated charcoal,Activated charcoal,DDInter24,exact
+acyclovir,Acyclovir,DDInter25,exact
+adalimumab,Adalimumab,DDInter27,exact
+adapalen,Adapalene,DDInter28,suffix_e
+adapalene,Adapalene,DDInter28,exact
+adefovir dipivoxil,Adefovir dipivoxil,DDInter30,exact
+adenosin,Adenosine,DDInter31,suffix_e
+adenosine,Adenosine,DDInter31,exact
+afatinib,Afatinib,DDInter32,exact
+albendazol,Albendazole,DDInter35,builtin_dict
+albendazole,Albendazole,DDInter35,exact
+albuterol,Salbutamol,DDInter1632,builtin_dict
+alectinib,Alectinib,DDInter39,exact
+alendronic acid,Alendronic acid,DDInter42,exact
+alfentanil,Alfentanil,DDInter43,exact
+alfuzosin,Alfuzosin,DDInter44,exact
+alimemazin,Alimemazine,DDInter45,suffix_e
+alimemazine,Alimemazine,DDInter45,exact
+allopurinol,Allopurinol,DDInter48,exact
+aloe vera leaf,Aloe Vera Leaf,DDInter50,builtin_dict
+alpelisib,Alpelisib,DDInter53,exact
+alprazolam,Alprazolam,DDInter54,exact
+alteplase,Alteplase,DDInter56,exact
+aluminum hydroxide,Aluminum hydroxide,DDInter58,exact
+amikacin,Amikacin,DDInter66,exact
+amilorid,Amiloride,DDInter68,suffix_e
+amiloride,Amiloride,DDInter68,exact
+aminocaproic acid,Aminocaproic acid,DDInter70,exact
+aminophyllin,Aminophylline,DDInter74,suffix_e
+aminophylline,Aminophylline,DDInter74,exact
+aminosalicylic acid,Aminosalicylic acid,DDInter75,exact
+amiodaron,Amiodarone,DDInter76,suffix_e
+amiodarone,Amiodarone,DDInter76,exact
+amisulprid,Amisulpride,DDInter77,suffix_e
+amisulpride,Amisulpride,DDInter77,exact
+amitriptylin,Amitriptyline,DDInter78,suffix_e
+amitriptyline,Amitriptyline,DDInter78,exact
+amlodipin,Amlodipine,DDInter79,builtin_dict
+amlodipine,Amlodipine,DDInter79,exact
+amoxicilin,Amoxicillin,DDInter83,builtin_dict
+amoxicillin,Amoxicillin,DDInter83,exact
+amphotericin b,Amphotericin B,DDInter85,exact
+ampicillin,Ampicillin,DDInter89,exact
+anastrozol,Anastrozole,DDInter95,suffix_e
+anastrozole,Anastrozole,DDInter95,exact
+anidulafungin,Anidulafungin,DDInter97,exact
+apalutamide,Apalutamide,DDInter107,exact
+apixaban,Apixaban,DDInter108,exact
+aprepitant,Aprepitant,DDInter112,exact
+aripiprazol,Aripiprazole,DDInter118,suffix_e
+aripiprazole,Aripiprazole,DDInter118,exact
+arsenic trioxide,Arsenic trioxide,DDInter120,exact
+artemether,Artemether,DDInter121,exact
+artesunat,Artesunate,DDInter122,suffix_e
+artesunate,Artesunate,DDInter122,exact
+articaine,Articaine,DDInter123,exact
+ascorbic acid,Ascorbic acid,DDInter124,exact
+aspirin,Acetylsalicylic acid,DDInter20,builtin_dict
+atazanavir,Atazanavir,DDInter129,exact
+atenolol,Atenolol,DDInter130,builtin_dict
+atezolizumab,Atezolizumab,DDInter131,exact
+atorvastatin,Atorvastatin,DDInter133,builtin_dict
+atovaquone,Atovaquone,DDInter134,exact
+atracurium,Atracurium,DDInter135,exact
+atropin,Atropine,DDInter136,suffix_e
+atropine,Atropine,DDInter136,exact
+attapulgit,Attapulgite,DDInter138,suffix_e
+attapulgite,Attapulgite,DDInter138,exact
+avanafil,Avanafil,DDInter141,exact
+avelumab,Avelumab,DDInter144,exact
+axitinib,Axitinib,DDInter147,exact
+azacitidin,Azacitidine,DDInter148,suffix_e
+azacitidine,Azacitidine,DDInter148,exact
+azathioprin,Azathioprine,DDInter150,suffix_e
+azathioprine,Azathioprine,DDInter150,exact
+azelaic acid,Azelaic acid,DDInter151,exact
+azelastin,Azelastine,DDInter153,suffix_e
+azelastine,Azelastine,DDInter153,exact
+azithromycin,Azithromycin,DDInter157,builtin_dict
+aztreonam,Aztreonam,DDInter158,exact
+b12,Cyanocobalamin,DDInter451,builtin_dict
+b6,Pyridoxine,DDInter1549,builtin_dict
+bacitracin,Bacitracin,DDInter161,exact
+baclofen,Baclofen,DDInter162,exact
+baloxavir marboxil,Baloxavir marboxil,DDInter163,exact
+baricitinib,Baricitinib,DDInter165,exact
+basiliximab,Basiliximab,DDInter166,exact
+bedaquiline,Bedaquiline,DDInter170,exact
+belladonna,Belladonna,DDInter175,builtin_dict
+benazepril,Benazepril,DDInter177,exact
+bendamustin,Bendamustine,DDInter178,suffix_e
+bendamustine,Bendamustine,DDInter178,exact
+benzylpenicillin,Benzylpenicillin,DDInter189,exact
+beta caroten,Beta carotene,DDInter194,suffix_e
+betamethason,Betamethasone,DDInter195,suffix_e
+betamethasone,Betamethasone,DDInter195,exact
+betaxolol,Betaxolol,DDInter197,exact
+bevacizumab,Bevacizumab,DDInter201,exact
+bicalutamid,Bicalutamide,DDInter204,suffix_e
+bicalutamide,Bicalutamide,DDInter204,exact
+bimatoprost,Bimatoprost,DDInter207,exact
+bisacodyl,Bisacodyl,DDInter212,exact
+bismuth subsalicylat,Bismuth subsalicylate,DDInter215,suffix_e
+bismuth subsalicylate,Bismuth subsalicylate,DDInter215,exact
+bisoprolol,Bisoprolol,DDInter216,builtin_dict
+bivalirudin,Bivalirudin,DDInter217,exact
+bleomycin,Bleomycin,DDInter219,exact
+boceprevir,Boceprevir,DDInter221,exact
+bortezomib,Bortezomib,DDInter222,exact
+bosentan,Bosentan,DDInter223,exact
+botulinum toxin type a,Botulinum toxin type A,DDInter225,exact
+brexpiprazol,Brexpiprazole,DDInter231,suffix_e
+brexpiprazole,Brexpiprazole,DDInter231,exact
+brimonidin,Brimonidine,DDInter234,suffix_e
+brimonidine,Brimonidine,DDInter234,exact
+brinzolamid,Brinzolamide,DDInter237,suffix_e
+brinzolamide,Brinzolamide,DDInter237,exact
+bromfenac,Bromfenac,DDInter241,exact
+bromocriptin,Bromocriptine,DDInter243,suffix_e
+brompheniramin,Brompheniramine,DDInter245,suffix_e
+brompheniramine,Brompheniramine,DDInter245,exact
+budesonid,Budesonide,DDInter246,suffix_e
+budesonide,Budesonide,DDInter246,exact
+bupivacain,Bupivacaine,DDInter249,suffix_e
+bupivacaine,Bupivacaine,DDInter249,exact
+buprenorphin,Buprenorphine,DDInter251,suffix_e
+buprenorphine,Buprenorphine,DDInter251,exact
+bupropion,Bupropion,DDInter252,exact
+busulfan,Busulfan,DDInter255,exact
+bạch quả,Ginkgo biloba,DDInter819,builtin_dict
+cabotegravir,Cabotegravir,DDInter261,exact
+cafein,Caffeine,DDInter263,builtin_dict
+caffein,Caffeine,DDInter263,builtin_dict
+caffeine,Caffeine,DDInter263,exact
+calcifediol,Calcifediol,DDInter265,exact
+calcipotriol,Calcipotriol,DDInter266,exact
+calcitriol,Calcitriol,DDInter268,exact
+cam thảo,Licorice,DDInter1065,builtin_dict
+canagliflozin,Canagliflozin,DDInter280,exact
+capecitabin,Capecitabine,DDInter285,suffix_e
+capecitabine,Capecitabine,DDInter285,exact
+capreomycin,Capreomycin,DDInter288,exact
+captopril,Captopril,DDInter292,builtin_dict
+carbamazepin,Carbamazepine,DDInter293,suffix_e
+carbamazepine,Carbamazepine,DDInter293,exact
+carboplatin,Carboplatin,DDInter298,exact
+carfilzomib,Carfilzomib,DDInter299,exact
+cariprazin,Cariprazine,DDInter300,suffix_e
+carisoprodol,Carisoprodol,DDInter301,exact
+carvedilol,Carvedilol,DDInter305,exact
+caspofungin,Caspofungin,DDInter306,exact
+cefaclor,Cefaclor,DDInter309,exact
+cefadroxil,Cefadroxil,DDInter310,exact
+cefalotin,Cefalotin,DDInter311,exact
+cefamandol,Cefamandole,DDInter312,suffix_e
+cefamandole,Cefamandole,DDInter312,exact
+cefazolin,Cefazolin,DDInter314,exact
+cefdinir,Cefdinir,DDInter315,exact
+cefditoren,Cefditoren,DDInter316,exact
+cefepim,Cefepime,DDInter317,suffix_e
+cefepime,Cefepime,DDInter317,exact
+cefixim,Cefixime,DDInter319,builtin_dict
+cefixime,Cefixime,DDInter319,exact
+cefmetazol,Cefmetazole,DDInter320,suffix_e
+cefmetazole,Cefmetazole,DDInter320,exact
+cefoperazon,Cefoperazone,DDInter322,suffix_e
+cefoperazone,Cefoperazone,DDInter322,exact
+cefotaxim,Cefotaxime,DDInter323,suffix_e
+cefotaxime,Cefotaxime,DDInter323,exact
+cefotetan,Cefotetan,DDInter324,exact
+cefoxitin,Cefoxitin,DDInter325,exact
+cefpodoxim,Cefpodoxime,DDInter326,builtin_dict
+cefpodoxime,Cefpodoxime,DDInter326,exact
+cefprozil,Cefprozil,DDInter327,exact
+cefradin,Cefradine,DDInter328,suffix_e
+cefradine,Cefradine,DDInter328,exact
+ceftaroline fosamil,Ceftaroline fosamil,DDInter329,exact
+ceftazidim,Ceftazidime,DDInter330,suffix_e
+ceftazidime,Ceftazidime,DDInter330,exact
+ceftibuten,Ceftibuten,DDInter331,exact
+ceftizoxim,Ceftizoxime,DDInter332,suffix_e
+ceftizoxime,Ceftizoxime,DDInter332,exact
+ceftolozane,Ceftolozane,DDInter333,exact
+ceftriaxon,Ceftriaxone,DDInter334,suffix_e
+ceftriaxone,Ceftriaxone,DDInter334,exact
+cefuroxim,Cefuroxime,DDInter335,builtin_dict
+cefuroxime,Cefuroxime,DDInter335,exact
+celecoxib,Celecoxib,DDInter336,builtin_dict
+cephalexin,Cephalexin,DDInter339,exact
+ceritinib,Ceritinib,DDInter340,exact
+cetirizin,Cetirizine,DDInter343,builtin_dict
+cetirizine,Cetirizine,DDInter343,exact
+cetuximab,Cetuximab,DDInter344,exact
+chamomile,Chamomile,DDInter347,builtin_dict
+chloramphenicol,Chloramphenicol,DDInter351,exact
+chlordiazepoxide,Chlordiazepoxide,DDInter355,exact
+chlorhexidin,Chlorhexidine,DDInter356,suffix_e
+chlorhexidine,Chlorhexidine,DDInter356,exact
+chloroquine,Chloroquine,DDInter359,exact
+chlorpheniramin,Chlorpheniramine,DDInter362,builtin_dict
+chlorpheniramine,Chlorpheniramine,DDInter362,exact
+chlorpromazin,Chlorpromazine,DDInter363,suffix_e
+chlorpromazine,Chlorpromazine,DDInter363,exact
+chlorthalidone,Chlorthalidone,DDInter365,exact
+cholecalciferol,Cholecalciferol,DDInter367,builtin_dict
+cholic acid,Cholic Acid,DDInter369,exact
+choline salicylate,Choline salicylate,DDInter370,exact
+ciclesonid,Ciclesonide,DDInter375,suffix_e
+ciclesonide,Ciclesonide,DDInter375,exact
+ciclopirox,Ciclopirox,DDInter377,exact
+cilostazol,Cilostazol,DDInter379,exact
+cimetidin,Cimetidine,DDInter380,suffix_e
+cimetidine,Cimetidine,DDInter380,exact
+ciprofloxacin,Ciprofloxacin,DDInter384,builtin_dict
+cisatracurium,Cisatracurium,DDInter386,exact
+cisplatin,Cisplatin,DDInter387,exact
+citalopram,Citalopram,DDInter388,exact
+cladribine,Cladribine,DDInter392,exact
+clarithromycin,Clarithromycin,DDInter393,exact
+clavulanat,Clavulanic acid,DDInter394,builtin_dict
+clavulanic acid,Clavulanic acid,DDInter394,exact
+clidinium,Clidinium,DDInter397,exact
+clindamycin,Clindamycin,DDInter398,exact
+clobetasol,Clobetasol,DDInter402,exact
+clomifen,Clomifene,DDInter409,suffix_e
+clomifene,Clomifene,DDInter409,exact
+clonazepam,Clonazepam,DDInter411,exact
+clonidin,Clonidine,DDInter412,suffix_e
+clonidine,Clonidine,DDInter412,exact
+clopidogrel,Clopidogrel,DDInter413,builtin_dict
+cloramphenicol,Chloramphenicol,DDInter351,builtin_dict
+clorhexidin,Chlorhexidine,DDInter356,vn_clor_chlor
+cloroquin,Chloroquine,DDInter359,vn_clor_chlor
+clorpheniramin,Chlorpheniramine,DDInter362,builtin_dict
+clorpromazin,Chlorpromazine,DDInter363,vn_clor_chlor
+clotrimazol,Clotrimazole,DDInter416,suffix_e
+clotrimazole,Clotrimazole,DDInter416,exact
+clove,Clove,DDInter417,builtin_dict
+cloxacillin,Cloxacillin,DDInter418,exact
+clozapin,Clozapine,DDInter419,suffix_e
+clozapine,Clozapine,DDInter419,exact
+codein,Codeine,DDInter429,suffix_e
+codeine,Codeine,DDInter429,exact
+colchicin,Colchicine,DDInter431,suffix_e
+colchicine,Colchicine,DDInter431,exact
+colistimethat,Colistimethate,DDInter434,suffix_e
+colistimethate,Colistimethate,DDInter434,exact
+cyanocobalamin,Cyanocobalamin,DDInter451,exact
+cyclophosphamide,Cyclophosphamide,DDInter456,exact
+cycloserin,Cycloserine,DDInter457,suffix_e
+cycloserine,Cycloserine,DDInter457,exact
+cyclosporin,Cyclosporine,DDInter458,suffix_e
+cyclosporine,Cyclosporine,DDInter458,exact
+cyproheptadin,Cyproheptadine,DDInter459,suffix_e
+cyproheptadine,Cyproheptadine,DDInter459,exact
+cytarabin,Cytarabine,DDInter460,suffix_e
+cytarabine,Cytarabine,DDInter460,exact
+cà độc dược,Belladonna,DDInter175,builtin_dict
+cây kế sữa,Milk thistle,DDInter1219,builtin_dict
+cúc la mã,Chamomile,DDInter347,builtin_dict
+cúc tím,Echinacea,DDInter614,builtin_dict
+cọ lùn,Saw palmetto,DDInter1645,builtin_dict
+dacarbazin,Dacarbazine,DDInter463,suffix_e
+dacarbazine,Dacarbazine,DDInter463,exact
+daclatasvir,Daclatasvir,DDInter464,exact
+dacomitinib,Dacomitinib,DDInter465,exact
+dalteparin,Dalteparin,DDInter470,exact
+danazol,Danazol,DDInter472,exact
+dapagliflozin,Dapagliflozin,DDInter474,exact
+dapson,Dapsone,DDInter475,suffix_e
+daptomycin,Daptomycin,DDInter477,exact
+daratumumab,Daratumumab,DDInter478,exact
+darunavir,Darunavir,DDInter482,exact
+daunorubicin,Daunorubicin,DDInter485,exact
+decitabin,Decitabine,DDInter487,suffix_e
+decitabine,Decitabine,DDInter487,exact
+deferasirox,Deferasirox,DDInter488,exact
+deferipron,Deferiprone,DDInter489,suffix_e
+deferiprone,Deferiprone,DDInter489,exact
+deferoxamin,Deferoxamine,DDInter490,suffix_e
+deferoxamine,Deferoxamine,DDInter490,exact
+deflazacort,Deflazacort,DDInter492,exact
+degarelix,Degarelix,DDInter493,exact
+dehydrocholic acid,Dehydrocholic acid,DDInter494,exact
+denosumab,Denosumab,DDInter500,exact
+desloratadin,Desloratadine,DDInter506,suffix_e
+desloratadine,Desloratadine,DDInter506,exact
+desmopressin,Desmopressin,DDInter507,exact
+desogestrel,Desogestrel,DDInter508,exact
+desvenlafaxin,Desvenlafaxine,DDInter511,suffix_e
+dexamethason,Dexamethasone,DDInter513,builtin_dict
+dexamethasone,Dexamethasone,DDInter513,exact
+dexlansoprazol,Dexlansoprazole,DDInter519,suffix_e
+dexlansoprazole,Dexlansoprazole,DDInter519,exact
+dexmedetomidin,Dexmedetomidine,DDInter520,suffix_e
+dexmedetomidine,Dexmedetomidine,DDInter520,exact
+dextromethorphan,Dextromethorphan,DDInter527,builtin_dict
+dextropropoxyphen,Dextropropoxyphene,DDInter528,suffix_e
+diazepam,Diazepam,DDInter534,exact
+diclofenac,Diclofenac,DDInter537,builtin_dict
+dicyclomin,Dicyclomine,DDInter543,suffix_e
+dicyclomine,Dicyclomine,DDInter543,exact
+didanosin,Didanosine,DDInter544,suffix_e
+didanosine,Didanosine,DDInter544,exact
+dienogest,Dienogest,DDInter546,exact
+digoxin,Digoxin,DDInter554,exact
+dihydrocodein,Dihydrocodeine,DDInter556,suffix_e
+dihydrocodeine,Dihydrocodeine,DDInter556,exact
+dihydroergotamin,Dihydroergotamine,DDInter557,suffix_e
+diiodohydroxyquinolin,Diiodohydroxyquinoline,DDInter559,suffix_e
+diiodohydroxyquinoline,Diiodohydroxyquinoline,DDInter559,exact
+diltiazem,Diltiazem,DDInter561,exact
+dimenhydrinat,Dimenhydrinate,DDInter562,suffix_e
+dimenhydrinate,Dimenhydrinate,DDInter562,exact
+diphenhydramin,Diphenhydramine,DDInter569,builtin_dict
+diphenhydramine,Diphenhydramine,DDInter569,exact
+dipyridamole,Dipyridamole,DDInter573,exact
+dobutamin,Dobutamine,DDInter577,suffix_e
+dobutamine,Dobutamine,DDInter577,exact
+docetaxel,Docetaxel,DDInter578,exact
+docusat,Docusate,DDInter579,suffix_e
+docusate,Docusate,DDInter579,exact
+dolutegravir,Dolutegravir,DDInter582,exact
+donepezil,Donepezil,DDInter583,exact
+dopamin,Dopamine,DDInter584,suffix_e
+dopamine,Dopamine,DDInter584,exact
+doripenem,Doripenem,DDInter586,exact
+doxapram,Doxapram,DDInter591,exact
+doxazosin,Doxazosin,DDInter592,exact
+doxorubicin,Doxorubicin,DDInter596,exact
+doxycyclin,Doxycycline,DDInter598,suffix_e
+doxycycline,Doxycycline,DDInter598,exact
+doxylamin,Doxylamine,DDInter600,suffix_e
+doxylamine,Doxylamine,DDInter600,exact
+drospirenon,Drospirenone,DDInter604,suffix_e
+drospirenone,Drospirenone,DDInter604,exact
+dulaglutide,Dulaglutide,DDInter607,exact
+duloxetin,Duloxetine,DDInter608,suffix_e
+duloxetine,Duloxetine,DDInter608,exact
+durvalumab,Durvalumab,DDInter610,exact
+dutasterid,Dutasteride,DDInter611,suffix_e
+dutasteride,Dutasteride,DDInter611,exact
+echinacea,Echinacea,DDInter614,builtin_dict
+econazol,Econazole,DDInter616,suffix_e
+econazole,Econazole,DDInter616,exact
+eculizumab,Eculizumab,DDInter618,exact
+edoxaban,Edoxaban,DDInter621,exact
+efavirenz,Efavirenz,DDInter624,exact
+elbasvir,Elbasvir,DDInter626,exact
+eltrombopag,Eltrombopag,DDInter631,exact
+emicizumab,Emicizumab,DDInter635,exact
+empagliflozin,Empagliflozin,DDInter636,exact
+emtricitabin,Emtricitabine,DDInter637,suffix_e
+emtricitabine,Emtricitabine,DDInter637,exact
+enalapril,Enalapril,DDInter638,builtin_dict
+enoxaparin,Enoxaparin,DDInter645,exact
+entacapon,Entacapone,DDInter646,suffix_e
+entacapone,Entacapone,DDInter646,exact
+entecavir,Entecavir,DDInter647,exact
+enzalutamide,Enzalutamide,DDInter649,exact
+ephedrin,Ephedrine,DDInter650,suffix_e
+ephedrine,Ephedrine,DDInter650,exact
+epinephrin,Epinephrine,DDInter652,suffix_e
+epinephrine,Epinephrine,DDInter652,exact
+epirubicin,Epirubicin,DDInter655,exact
+eprosartan,Eprosartan,DDInter658,exact
+eptifibatide,Eptifibatide,DDInter659,exact
+ergocalciferol,Ergocalciferol,DDInter662,exact
+ergotamin,Ergotamine,DDInter665,suffix_e
+ergotamine,Ergotamine,DDInter665,exact
+eribulin,Eribulin,DDInter666,exact
+erlotinib,Erlotinib,DDInter667,exact
+ertapenem,Ertapenem,DDInter668,exact
+erythromycin,Erythromycin,DDInter670,exact
+erythropoietin,Erythropoietin,DDInter671,exact
+escitalopram,Escitalopram,DDInter672,exact
+esomeprazol,Esomeprazole,DDInter676,builtin_dict
+esomeprazole,Esomeprazole,DDInter676,exact
+estradiol,Estradiol,DDInter679,exact
+eszopiclon,Eszopiclone,DDInter685,suffix_e
+eszopiclone,Eszopiclone,DDInter685,exact
+etanercept,Etanercept,DDInter687,exact
+ethambutol,Ethambutol,DDInter689,exact
+ethanol,Ethanol,DDInter690,exact
+ethinylestradiol,Ethinylestradiol,DDInter692,exact
+ethionamid,Ethionamide,DDInter694,suffix_e
+ethionamide,Ethionamide,DDInter694,exact
+etodolac,Etodolac,DDInter699,exact
+etomidat,Etomidate,DDInter700,suffix_e
+etomidate,Etomidate,DDInter700,exact
+etonogestrel,Etonogestrel,DDInter701,exact
+etoposid,Etoposide,DDInter702,suffix_e
+etoposide,Etoposide,DDInter702,exact
+etravirin,Etravirine,DDInter703,suffix_e
+etravirine,Etravirine,DDInter703,exact
+everolimus,Everolimus,DDInter704,exact
+exemestan,Exemestane,DDInter705,suffix_e
+exemestane,Exemestane,DDInter705,exact
+ezetimib,Ezetimibe,DDInter707,suffix_e
+ezetimibe,Ezetimibe,DDInter707,exact
+famciclovir,Famciclovir,DDInter711,exact
+famotidin,Famotidine,DDInter712,suffix_e
+famotidine,Famotidine,DDInter712,exact
+febuxostat,Febuxostat,DDInter713,exact
+felodipin,Felodipine,DDInter716,suffix_e
+felodipine,Felodipine,DDInter716,exact
+fenofibrat,Fenofibrate,DDInter718,suffix_e
+fenofibrate,Fenofibrate,DDInter718,exact
+fentanyl,Fentanyl,DDInter722,exact
+fexofenadin,Fexofenadine,DDInter732,builtin_dict
+fexofenadine,Fexofenadine,DDInter732,exact
+filgrastim,Filgrastim,DDInter735,exact
+finasterid,Finasteride,DDInter736,suffix_e
+finasteride,Finasteride,DDInter736,exact
+flavoxat,Flavoxate,DDInter738,suffix_e
+flavoxate,Flavoxate,DDInter738,exact
+fluconazol,Fluconazole,DDInter743,builtin_dict
+fluconazole,Fluconazole,DDInter743,exact
+fludarabin,Fludarabine,DDInter745,suffix_e
+fludarabine,Fludarabine,DDInter745,exact
+fludrocortisone,Fludrocortisone,DDInter747,exact
+flumazenil,Flumazenil,DDInter748,exact
+fluocinolone acetonid,Fluocinolone acetonide,DDInter751,suffix_e
+fluocinolone acetonide,Fluocinolone acetonide,DDInter751,exact
+fluocinonide,Fluocinonide,DDInter752,exact
+fluorometholon,Fluorometholone,DDInter755,suffix_e
+fluorometholone,Fluorometholone,DDInter755,exact
+fluorouracil,Fluorouracil,DDInter757,exact
+fluoxetin,Fluoxetine,DDInter758,suffix_e
+fluoxetine,Fluoxetine,DDInter758,exact
+flurbiprofen,Flurbiprofen,DDInter763,exact
+fluticason,Fluticasone,DDInter766,suffix_e
+fluticasone,Fluticasone,DDInter766,exact
+fluvastatin,Fluvastatin,DDInter769,exact
+fluvoxamin,Fluvoxamine,DDInter770,suffix_e
+fluvoxamine,Fluvoxamine,DDInter770,exact
+folic,Folic acid,DDInter771,builtin_dict
+folic acid,Folic acid,DDInter771,exact
+fondaparinux,Fondaparinux,DDInter775,exact
+formoterol,Formoterol,DDInter776,exact
+fosfomycin,Fosfomycin,DDInter780,exact
+fulvestrant,Fulvestrant,DDInter789,exact
+furosemid,Furosemide,DDInter790,builtin_dict
+furosemide,Furosemide,DDInter790,exact
+gabapentin,Gabapentin,DDInter791,exact
+gadobenic acid,Gadobenic acid,DDInter792,exact
+gadobutrol,Gadobutrol,DDInter793,exact
+gadodiamide,Gadodiamide,DDInter794,exact
+gadoteric acid,Gadoteric acid,DDInter797,exact
+gadoteridol,Gadoteridol,DDInter798,exact
+galantamin,Galantamine,DDInter802,suffix_e
+galantamine,Galantamine,DDInter802,exact
+ganciclovir,Ganciclovir,DDInter806,exact
+ganirelix,Ganirelix,DDInter807,exact
+garlic,Garlic,DDInter808,builtin_dict
+gatifloxacin,Gatifloxacin,DDInter809,exact
+gefitinib,Gefitinib,DDInter810,exact
+gemcitabin,Gemcitabine,DDInter811,suffix_e
+gemcitabine,Gemcitabine,DDInter811,exact
+gemfibrozil,Gemfibrozil,DDInter812,exact
+gentamicin,Gentamicin,DDInter815,exact
+gilteritinib,Gilteritinib,DDInter817,exact
+ginger,Ginger,DDInter818,builtin_dict
+ginkgo biloba,Ginkgo biloba,DDInter819,builtin_dict
+ginseng,Ginseng,DDInter820,builtin_dict
+glibenclamid,Glyburide,DDInter831,builtin_dict
+glimepirid,Glimepiride,DDInter825,builtin_dict
+glimepiride,Glimepiride,DDInter825,exact
+glipizid,Glipizide,DDInter826,suffix_e
+glipizide,Glipizide,DDInter826,exact
+glucosamin,Glucosamine,DDInter829,suffix_e
+glucosamine,Glucosamine,DDInter829,exact
+glutamic acid,Glutamic acid,DDInter830,exact
+glycerin,Glycerin,DDInter832,exact
+glycopyrronium,Glycopyrronium,DDInter834,exact
+golimumab,Golimumab,DDInter837,exact
+goserelin,Goserelin,DDInter839,exact
+granisetron,Granisetron,DDInter840,exact
+grazoprevir,Grazoprevir,DDInter841,exact
+griseofulvin,Griseofulvin,DDInter843,exact
+guselkumab,Guselkumab,DDInter849,exact
+gừng,Ginger,DDInter818,builtin_dict
+haloperidol,Haloperidol,DDInter853,exact
+halothane,Halothane,DDInter854,exact
+heparin,Heparin,DDInter856,exact
+hyaluronidase,Hyaluronidase,DDInter881,exact
+hydrochlorothiazid,Hydrochlorothiazide,DDInter883,suffix_e
+hydrochlorothiazide,Hydrochlorothiazide,DDInter883,exact
+hydroclorothiazid,Hydrochlorothiazide,DDInter883,builtin_dict
+hydroclorothiazide,Hydrochlorothiazide,DDInter883,vn_clor_chlor
+hydrocortison,Hydrocortisone,DDInter885,suffix_e
+hydrocortisone,Hydrocortisone,DDInter885,exact
+hydromorphon,Hydromorphone,DDInter890,suffix_e
+hydroxocobalamin,Hydroxocobalamin,DDInter891,exact
+hydroxychloroquin,Hydroxychloroquine,DDInter893,suffix_e
+hydroxycloroquin,Hydroxychloroquine,DDInter893,vn_clor_chlor
+hydroxyurea,Hydroxyurea,DDInter894,exact
+hydroxyzine,Hydroxyzine,DDInter895,exact
+hyoscyamine,Hyoscyamine,DDInter896,exact
+ibandronate,Ibandronate,DDInter897,exact
+ibrutinib,Ibrutinib,DDInter899,exact
+ibuprofen,Ibuprofen,DDInter900,exact
+idarubicin,Idarubicin,DDInter904,exact
+ifosfamid,Ifosfamide,DDInter906,suffix_e
+ifosfamide,Ifosfamide,DDInter906,exact
+iloprost,Iloprost,DDInter908,exact
+imatinib,Imatinib,DDInter909,exact
+imipenem,Imipenem,DDInter911,exact
+imiquimod,Imiquimod,DDInter913,exact
+indacaterol,Indacaterol,DDInter915,exact
+indapamid,Indapamide,DDInter916,suffix_e
+indapamide,Indapamide,DDInter916,exact
+indinavir,Indinavir,DDInter917,exact
+indomethacin,Indomethacin,DDInter921,exact
+infliximab,Infliximab,DDInter923,exact
+insulin degludec,Insulin degludec,DDInter930,exact
+insulin detemir,Insulin detemir,DDInter931,exact
+insulin glargine,Insulin glargine,DDInter932,exact
+insulin glulisine,Insulin glulisine,DDInter933,exact
+insulin human,Insulin human,DDInter934,exact
+insulin lispro,Insulin lispro,DDInter940,exact
+iodine,Iodine,DDInter955,exact
+iodixanol,Iodixanol,DDInter958,exact
+iohexol,Iohexol,DDInter960,exact
+iopamidol,Iopamidol,DDInter961,exact
+iopromid,Iopromide,DDInter964,suffix_e
+iopromide,Iopromide,DDInter964,exact
+ipratropium,Ipratropium,DDInter970,exact
+irbesartan,Irbesartan,DDInter972,exact
+irinotecan,Irinotecan,DDInter973,exact
+iron,Iron,DDInter975,exact
+iron sucrose,Iron sucrose,DDInter978,exact
+isofluran,Isoflurane,DDInter983,suffix_e
+isoflurane,Isoflurane,DDInter983,exact
+isoniazid,Isoniazid,DDInter986,exact
+isosorbide dinitrate,Isosorbide dinitrate,DDInter989,exact
+isosorbide mononitrate,Isosorbide mononitrate,DDInter990,exact
+isotretinoin,Isotretinoin,DDInter991,exact
+itraconazol,Itraconazole,DDInter995,builtin_dict
+itraconazole,Itraconazole,DDInter995,exact
+ivabradin,Ivabradine,DDInter996,suffix_e
+ivabradine,Ivabradine,DDInter996,exact
+ivermectin,Ivermectin,DDInter998,exact
+ixazomib,Ixazomib,DDInter1002,exact
+kanamycin,Kanamycin,DDInter1004,exact
+kaolin,Kaolin,DDInter1005,exact
+ketamine,Ketamine,DDInter1007,exact
+ketoconazol,Ketoconazole,DDInter1008,suffix_e
+ketoconazole,Ketoconazole,DDInter1008,exact
+ketoprofen,Ketoprofen,DDInter1009,exact
+ketorolac,Ketorolac,DDInter1010,exact
+ketotifen,Ketotifen,DDInter1012,exact
+lacosamide,Lacosamide,DDInter1014,exact
+lactobacillus acidophilus,Lactobacillus acidophilus,DDInter1017,exact
+lactulose,Lactulose,DDInter1018,exact
+lamivudin,Lamivudine,DDInter1019,suffix_e
+lamivudine,Lamivudine,DDInter1019,exact
+lamotrigin,Lamotrigine,DDInter1020,suffix_e
+lamotrigine,Lamotrigine,DDInter1020,exact
+lansoprazol,Lansoprazole,DDInter1022,builtin_dict
+lansoprazole,Lansoprazole,DDInter1022,exact
+lapatinib,Lapatinib,DDInter1024,exact
+latanoprost,Latanoprost,DDInter1028,exact
+ledipasvir,Ledipasvir,DDInter1031,exact
+leflunomid,Leflunomide,DDInter1033,suffix_e
+leflunomide,Leflunomide,DDInter1033,exact
+lemborexant,Lemborexant,DDInter1034,exact
+lenalidomid,Lenalidomide,DDInter1035,suffix_e
+lenalidomide,Lenalidomide,DDInter1035,exact
+lenvatinib,Lenvatinib,DDInter1036,exact
+letrozol,Letrozole,DDInter1040,suffix_e
+letrozole,Letrozole,DDInter1040,exact
+leucovorin,Leucovorin,DDInter1041,exact
+leuprolide,Leuprolide,DDInter1042,exact
+levetiracetam,Levetiracetam,DDInter1046,exact
+levobupivacain,Levobupivacaine,DDInter1051,suffix_e
+levobupivacaine,Levobupivacaine,DDInter1051,exact
+levocarnitin,Levocarnitine,DDInter1052,suffix_e
+levocarnitine,Levocarnitine,DDInter1052,exact
+levocetirizin,Levocetirizine,DDInter1053,suffix_e
+levocetirizine,Levocetirizine,DDInter1053,exact
+levodopa,Levodopa,DDInter1054,exact
+levofloxacin,Levofloxacin,DDInter1055,builtin_dict
+levonorgestrel,Levonorgestrel,DDInter1061,exact
+levothyroxin,Levothyroxine,DDInter1064,suffix_e
+levothyroxine,Levothyroxine,DDInter1064,exact
+licorice,Licorice,DDInter1065,builtin_dict
+lidocain,Lidocaine,DDInter1066,suffix_e
+lidocaine,Lidocaine,DDInter1066,exact
+linagliptin,Linagliptin,DDInter1070,exact
+lincomycin,Lincomycin,DDInter1071,exact
+linezolid,Linezolid,DDInter1073,exact
+liraglutide,Liraglutide,DDInter1077,exact
+lisinopril,Lisinopril,DDInter1079,exact
+lixisenatide,Lixisenatide,DDInter1082,exact
+lomefloxacin,Lomefloxacin,DDInter1084,exact
+loperamid,Loperamide,DDInter1088,builtin_dict
+loperamide,Loperamide,DDInter1088,exact
+lopinavir,Lopinavir,DDInter1089,exact
+loratadin,Loratadine,DDInter1091,builtin_dict
+loratadine,Loratadine,DDInter1091,exact
+losartan,Losartan,DDInter1095,builtin_dict
+loteprednol etabonate,Loteprednol etabonate,DDInter1097,exact
+lovastatin,Lovastatin,DDInter1098,exact
+lumefantrin,Lumefantrine,DDInter1103,suffix_e
+lumefantrine,Lumefantrine,DDInter1103,exact
+lutein,Lutein,DDInter1107,exact
+lô hội,Aloe Vera Leaf,DDInter50,builtin_dict
+macitentan,Macitentan,DDInter1111,exact
+magaldrat,Magaldrate,DDInter1112,suffix_e
+magaldrate,Magaldrate,DDInter1112,exact
+magnesium hydroxid,Magnesium hydroxide,DDInter1118,suffix_e
+magnesium hydroxide,Magnesium hydroxide,DDInter1118,exact
+magnesium oxide,Magnesium oxide,DDInter1119,exact
+mannitol,Mannitol,DDInter1123,exact
+mebendazol,Mebendazole,DDInter1128,suffix_e
+mebendazole,Mebendazole,DDInter1128,exact
+meclizin,Meclizine,DDInter1134,suffix_e
+meclizine,Meclizine,DDInter1134,exact
+mecobalamin,Mecobalamin,DDInter1136,exact
+mefenamic acid,Mefenamic acid,DDInter1139,exact
+mefloquine,Mefloquine,DDInter1140,exact
+melatonin,Melatonin,DDInter1142,exact
+meloxicam,Meloxicam,DDInter1143,builtin_dict
+memantin,Memantine,DDInter1146,suffix_e
+memantine,Memantine,DDInter1146,exact
+menotropins,Menotropins,DDInter1148,exact
+mepivacain,Mepivacaine,DDInter1153,suffix_e
+mepivacaine,Mepivacaine,DDInter1153,exact
+mercaptopurin,Mercaptopurine,DDInter1156,suffix_e
+mercaptopurine,Mercaptopurine,DDInter1156,exact
+meropenem,Meropenem,DDInter1157,exact
+mesalazin,Mesalazine,DDInter1158,suffix_e
+mesalazine,Mesalazine,DDInter1158,exact
+metformin,Metformin,DDInter1164,builtin_dict
+methadon,Methadone,DDInter1166,suffix_e
+methadone,Methadone,DDInter1166,exact
+methimazol,Methimazole,DDInter1170,suffix_e
+methimazole,Methimazole,DDInter1170,exact
+methionin,Methionine,DDInter1171,suffix_e
+methionine,Methionine,DDInter1171,exact
+methocarbamol,Methocarbamol,DDInter1172,exact
+methotrexat,Methotrexate,DDInter1174,suffix_e
+methotrexate,Methotrexate,DDInter1174,exact
+methyl salicylat,Methyl salicylate (topical),DDInter1183,builtin_dict
+methyl salicylate,Methyl salicylate (topical),DDInter1183,builtin_dict
+methyldopa,Methyldopa,DDInter1185,exact
+methylene blue,Methylene blue,DDInter1186,exact
+methylergometrin,Methylergometrine,DDInter1187,suffix_e
+methylergometrine,Methylergometrine,DDInter1187,exact
+methylphenidat,Methylphenidate,DDInter1189,suffix_e
+methylphenidate,Methylphenidate,DDInter1189,exact
+methylprednisolon,Methylprednisolone,DDInter1191,builtin_dict
+methylprednisolone,Methylprednisolone,DDInter1191,exact
+metoclopramid,Metoclopramide,DDInter1197,suffix_e
+metoclopramide,Metoclopramide,DDInter1197,exact
+metoprolol,Metoprolol,DDInter1200,builtin_dict
+metronidazol,Metronidazole,DDInter1202,builtin_dict
+metronidazole,Metronidazole,DDInter1202,exact
+micafungin,Micafungin,DDInter1208,exact
+miconazol,Miconazole,DDInter1209,suffix_e
+miconazole,Miconazole,DDInter1209,exact
+midazolam,Midazolam,DDInter1212,exact
+mifepriston,Mifepristone,DDInter1215,suffix_e
+mifepristone,Mifepristone,DDInter1215,exact
+milk thistle,Milk thistle,DDInter1219,builtin_dict
+milnacipran,Milnacipran,DDInter1220,exact
+milrinon,Milrinone,DDInter1221,suffix_e
+milrinone,Milrinone,DDInter1221,exact
+minocyclin,Minocycline,DDInter1224,suffix_e
+minocycline,Minocycline,DDInter1224,exact
+minoxidil,Minoxidil,DDInter1226,exact
+mirabegron,Mirabegron,DDInter1229,exact
+mirtazapin,Mirtazapine,DDInter1230,suffix_e
+mirtazapine,Mirtazapine,DDInter1230,exact
+misoprostol,Misoprostol,DDInter1231,exact
+mitoxantron,Mitoxantrone,DDInter1234,suffix_e
+mitoxantrone,Mitoxantrone,DDInter1234,exact
+montelukast,Montelukast,DDInter1242,exact
+morphin,Morphine,DDInter1244,suffix_e
+morphine,Morphine,DDInter1244,exact
+moxifloxacin,Moxifloxacin,DDInter1247,exact
+mupirocin,Mupirocin,DDInter1249,exact
+mycophenolate mofetil,Mycophenolate mofetil,DDInter1251,exact
+mycophenolic acid,Mycophenolic acid,DDInter1252,exact
+mã đề,Plantago seed,DDInter1481,builtin_dict
+nabumeton,Nabumetone,DDInter1254,suffix_e
+nabumetone,Nabumetone,DDInter1254,exact
+nalidixic acid,Nalidixic acid,DDInter1259,exact
+naloxon,Naloxone,DDInter1262,suffix_e
+naloxone,Naloxone,DDInter1262,exact
+naltrexon,Naltrexone,DDInter1263,suffix_e
+naltrexone,Naltrexone,DDInter1263,exact
+naproxen,Naproxen,DDInter1266,builtin_dict
+nateglinid,Nateglinide,DDInter1269,suffix_e
+nateglinide,Nateglinide,DDInter1269,exact
+nebivolol,Nebivolol,DDInter1271,exact
+neomycin,Neomycin,DDInter1277,exact
+netilmicin,Netilmicin,DDInter1283,exact
+netupitant,Netupitant,DDInter1284,exact
+nevirapin,Nevirapine,DDInter1285,suffix_e
+nevirapine,Nevirapine,DDInter1285,exact
+nghệ,Turmeric,DDInter1892,builtin_dict
+nha đam,Aloe Vera Leaf,DDInter50,builtin_dict
+nhân sâm,Ginseng,DDInter820,builtin_dict
+nicardipin,Nicardipine,DDInter1287,suffix_e
+nicardipine,Nicardipine,DDInter1287,exact
+niclosamid,Niclosamide,DDInter1288,suffix_e
+nicotin,Nicotine,DDInter1290,suffix_e
+nicotinamid,Nicotinamide,DDInter1289,builtin_dict
+nicotinamide,Nicotinamide,DDInter1289,exact
+nicotine,Nicotine,DDInter1290,exact
+nifedipin,Nifedipine,DDInter1291,builtin_dict
+nifedipine,Nifedipine,DDInter1291,exact
+nilotinib,Nilotinib,DDInter1293,exact
+nimodipin,Nimodipine,DDInter1295,suffix_e
+nimodipine,Nimodipine,DDInter1295,exact
+nintedanib,Nintedanib,DDInter1296,exact
+nitroglycerin,Nitroglycerin,DDInter1304,exact
+nizatidin,Nizatidine,DDInter1309,suffix_e
+nizatidine,Nizatidine,DDInter1309,exact
+norelgestromin,Norelgestromin,DDInter1310,exact
+norepinephrin,Norepinephrine,DDInter1311,suffix_e
+norepinephrine,Norepinephrine,DDInter1311,exact
+norethisteron,Norethisterone,DDInter1312,suffix_e
+norethisterone,Norethisterone,DDInter1312,exact
+norfloxacin,Norfloxacin,DDInter1313,exact
+norgestrel,Norgestrel,DDInter1315,exact
+nystatin,Nystatin,DDInter1318,exact
+nữ lang,Valerian,DDInter1911,builtin_dict
+obinutuzumab,Obinutuzumab,DDInter1320,exact
+ocrelizumab,Ocrelizumab,DDInter1321,exact
+octreotid,Octreotide,DDInter1323,suffix_e
+octreotide,Octreotide,DDInter1323,exact
+ofloxacin,Ofloxacin,DDInter1325,exact
+olanzapin,Olanzapine,DDInter1326,suffix_e
+olanzapine,Olanzapine,DDInter1326,exact
+olaparib,Olaparib,DDInter1327,exact
+olmesartan,Olmesartan,DDInter1330,exact
+olodaterol,Olodaterol,DDInter1331,exact
+olopatadin,Olopatadine,DDInter1332,suffix_e
+olopatadine,Olopatadine,DDInter1332,exact
+omalizumab,Omalizumab,DDInter1337,exact
+omeprazol,Omeprazole,DDInter1340,builtin_dict
+omeprazole,Omeprazole,DDInter1340,exact
+onasemnogene abeparvovec,Onasemnogene abeparvovec,DDInter1341,exact
+ondansetron,Ondansetron,DDInter1342,exact
+orlistat,Orlistat,DDInter1348,exact
+orphenadrin,Orphenadrine,DDInter1349,suffix_e
+oseltamivir,Oseltamivir,DDInter1350,exact
+osimertinib,Osimertinib,DDInter1352,exact
+oxacillin,Oxacillin,DDInter1354,exact
+oxaliplatin,Oxaliplatin,DDInter1355,exact
+oxcarbazepin,Oxcarbazepine,DDInter1360,suffix_e
+oxcarbazepine,Oxcarbazepine,DDInter1360,exact
+oxybutynin,Oxybutynin,DDInter1365,exact
+oxycodon,Oxycodone,DDInter1366,suffix_e
+oxycodone,Oxycodone,DDInter1366,exact
+oxytetracyclin,Oxytetracycline,DDInter1374,suffix_e
+oxytocin,Oxytocin,DDInter1375,exact
+paclitaxel,Paclitaxel,DDInter1377,exact
+palbociclib,Palbociclib,DDInter1379,exact
+paliperidone,Paliperidone,DDInter1381,exact
+palonosetron,Palonosetron,DDInter1382,exact
+pancrelipase,Pancrelipase,DDInter1384,exact
+pancuronium,Pancuronium,DDInter1385,exact
+pantoprazol,Pantoprazole,DDInter1388,builtin_dict
+pantoprazole,Pantoprazole,DDInter1388,exact
+papaverin,Papaverine,DDInter1389,suffix_e
+papaverine,Papaverine,DDInter1389,exact
+paracetamol,Acetaminophen,DDInter14,builtin_dict
+paricalcitol,Paricalcitol,DDInter1394,exact
+paroxetin,Paroxetine,DDInter1397,suffix_e
+paroxetine,Paroxetine,DDInter1397,exact
+pazopanib,Pazopanib,DDInter1400,exact
+pegfilgrastim,Pegfilgrastim,DDInter1405,exact
+pembrolizumab,Pembrolizumab,DDInter1413,exact
+pemetrexed,Pemetrexed,DDInter1414,exact
+penicillamin,Penicillamine,DDInter1419,suffix_e
+pentoxifyllin,Pentoxifylline,DDInter1426,suffix_e
+pentoxifylline,Pentoxifylline,DDInter1426,exact
+perampanel,Perampanel,DDInter1428,exact
+perindopril,Perindopril,DDInter1431,exact
+pertuzumab,Pertuzumab,DDInter1434,exact
+phenobarbital,Phenobarbital,DDInter1442,exact
+phenoxymethylpenicillin,Phenoxymethylpenicillin,DDInter1445,exact
+phenylephrin,Phenylephrine,DDInter1453,builtin_dict
+phenylephrine,Phenylephrine,DDInter1453,exact
+phenytoin,Phenytoin,DDInter1460,exact
+pimecrolimus,Pimecrolimus,DDInter1468,exact
+pioglitazon,Pioglitazone,DDInter1472,suffix_e
+pioglitazone,Pioglitazone,DDInter1472,exact
+pipecuronium,Pipecuronium,DDInter1473,exact
+piperacillin,Piperacillin,DDInter1474,exact
+piperazin,Piperazine,DDInter1475,suffix_e
+piroxicam,Piroxicam,DDInter1478,builtin_dict
+pitavastatin,Pitavastatin,DDInter1479,exact
+plantago seed,Plantago seed,DDInter1481,builtin_dict
+polatuzumab vedotin,Polatuzumab vedotin,DDInter1485,exact
+polymyxin b,Polymyxin B,DDInter1489,exact
+posaconazol,Posaconazole,DDInter1494,suffix_e
+posaconazole,Posaconazole,DDInter1494,exact
+pp,Nicotinamide,DDInter1289,builtin_dict
+pralatrexate,Pralatrexate,DDInter1502,exact
+pralidoxim,Pralidoxime,DDInter1503,suffix_e
+pralidoxime,Pralidoxime,DDInter1503,exact
+pramipexol,Pramipexole,DDInter1505,suffix_e
+pramipexole,Pramipexole,DDInter1505,exact
+prasugrel,Prasugrel,DDInter1508,exact
+pravastatin,Pravastatin,DDInter1509,exact
+praziquantel,Praziquantel,DDInter1510,exact
+prednisolon,Prednisolone,DDInter1513,builtin_dict
+prednisolone,Prednisolone,DDInter1513,exact
+prednison,Prednisone,DDInter1515,suffix_e
+prednisone,Prednisone,DDInter1515,exact
+pregabalin,Pregabalin,DDInter1516,exact
+prilocain,Prilocaine,DDInter1518,suffix_e
+prilocaine,Prilocaine,DDInter1518,exact
+primaquin,Primaquine,DDInter1520,suffix_e
+probenecid,Probenecid,DDInter1522,exact
+procain,Procaine,DDInter1525,suffix_e
+procaine,Procaine,DDInter1525,exact
+prochlorperazin,Prochlorperazine,DDInter1527,suffix_e
+prochlorperazine,Prochlorperazine,DDInter1527,exact
+progesteron,Progesterone,DDInter1529,suffix_e
+progesterone,Progesterone,DDInter1529,exact
+proguanil,Proguanil,DDInter1531,exact
+promethazin,Promethazine,DDInter1533,builtin_dict
+promethazine,Promethazine,DDInter1533,exact
+propafenon,Propafenone,DDInter1534,suffix_e
+propafenone,Propafenone,DDInter1534,exact
+propofol,Propofol,DDInter1538,exact
+propranolol,Propranolol,DDInter1539,exact
+propylthiouracil,Propylthiouracil,DDInter1541,exact
+prucaloprid,Prucalopride,DDInter1544,suffix_e
+prucalopride,Prucalopride,DDInter1544,exact
+pseudoephedrin,Pseudoephedrine,DDInter1545,builtin_dict
+pseudoephedrine,Pseudoephedrine,DDInter1545,exact
+pseudoephrin,Pseudoephedrine,DDInter1545,builtin_dict
+pyrantel,Pyrantel,DDInter1546,exact
+pyrazinamid,Pyrazinamide,DDInter1547,suffix_e
+pyrazinamide,Pyrazinamide,DDInter1547,exact
+pyridostigmin,Pyridostigmine,DDInter1548,suffix_e
+pyridostigmine,Pyridostigmine,DDInter1548,exact
+pyridoxin,Pyridoxine,DDInter1549,builtin_dict
+pyridoxine,Pyridoxine,DDInter1549,exact
+pyrimethamin,Pyrimethamine,DDInter1550,suffix_e
+pyrimethamine,Pyrimethamine,DDInter1550,exact
+quetiapin,Quetiapine,DDInter1553,suffix_e
+quetiapine,Quetiapine,DDInter1553,exact
+quinapril,Quinapril,DDInter1554,exact
+quinin,Quinine,DDInter1557,suffix_e
+rabeprazol,Rabeprazole,DDInter1559,suffix_e
+rabeprazole,Rabeprazole,DDInter1559,exact
+raloxifen,Raloxifene,DDInter1562,suffix_e
+raloxifene,Raloxifene,DDInter1562,exact
+raltegravir,Raltegravir,DDInter1563,exact
+ramipril,Ramipril,DDInter1565,exact
+ramucirumab,Ramucirumab,DDInter1566,exact
+ranitidin,Ranitidine,DDInter1568,suffix_e
+ranitidine,Ranitidine,DDInter1568,exact
+ranolazin,Ranolazine,DDInter1570,suffix_e
+ranolazine,Ranolazine,DDInter1570,exact
+regorafenib,Regorafenib,DDInter1576,exact
+repaglinid,Repaglinide,DDInter1581,suffix_e
+repaglinide,Repaglinide,DDInter1581,exact
+ribavirin,Ribavirin,DDInter1587,exact
+ribociclib,Ribociclib,DDInter1588,exact
+rifampicin,Rifampicin,DDInter1590,exact
+rifamycin,Rifamycin,DDInter1591,exact
+rifaximin,Rifaximin,DDInter1593,exact
+rilpivirine,Rilpivirine,DDInter1595,exact
+riluzole,Riluzole,DDInter1596,exact
+risperidon,Risperidone,DDInter1605,suffix_e
+risperidone,Risperidone,DDInter1605,exact
+ritonavir,Ritonavir,DDInter1607,exact
+rituximab,Rituximab,DDInter1608,exact
+rivaroxaban,Rivaroxaban,DDInter1609,exact
+rivastigmin,Rivastigmine,DDInter1610,suffix_e
+rivastigmine,Rivastigmine,DDInter1610,exact
+rocuronium,Rocuronium,DDInter1612,exact
+roflumilast,Roflumilast,DDInter1614,exact
+ropivacain,Ropivacaine,DDInter1620,suffix_e
+rosiglitazon,Rosiglitazone,DDInter1621,suffix_e
+rosiglitazone,Rosiglitazone,DDInter1621,exact
+rosuvastatin,Rosuvastatin,DDInter1622,builtin_dict
+rotigotine,Rotigotine,DDInter1624,exact
+ruxolitinib,Ruxolitinib,DDInter1628,exact
+sacubitril,Sacubitril,DDInter1630,exact
+salbutamol,Salbutamol,DDInter1632,exact
+salmeterol,Salmeterol,DDInter1635,exact
+salmon calcitonin,Salmon calcitonin,DDInter1636,exact
+saquinavir,Saquinavir,DDInter1640,exact
+saw palmetto,Saw palmetto,DDInter1645,builtin_dict
+saxagliptin,Saxagliptin,DDInter1646,exact
+scopolamin,Scopolamine,DDInter1647,suffix_e
+scopolamine,Scopolamine,DDInter1647,exact
+secnidazol,Secnidazole,DDInter1649,suffix_e
+secnidazole,Secnidazole,DDInter1649,exact
+secukinumab,Secukinumab,DDInter1652,exact
+selenium,Selenium,DDInter1654,exact
+selenium sulfid,Selenium Sulfide,DDInter1655,suffix_e
+selenium sulfide,Selenium Sulfide,DDInter1655,exact
+selumetinib,Selumetinib,DDInter1659,exact
+semaglutide,Semaglutide,DDInter1660,exact
+sertralin,Sertraline,DDInter1662,suffix_e
+sertraline,Sertraline,DDInter1662,exact
+sevelamer,Sevelamer,DDInter1663,exact
+sevoflurane,Sevoflurane,DDInter1664,exact
+sibutramin,Sibutramine,DDInter1665,suffix_e
+sibutramine,Sibutramine,DDInter1665,exact
+sildenafil,Sildenafil,DDInter1666,exact
+siltuximab,Siltuximab,DDInter1668,exact
+silymarin,Milk thistle,DDInter1219,builtin_dict
+simethicon,Simethicone,DDInter1674,suffix_e
+simethicone,Simethicone,DDInter1674,exact
+simvastatin,Simvastatin,DDInter1675,builtin_dict
+sitagliptin,Sitagliptin,DDInter1679,exact
+sofosbuvir,Sofosbuvir,DDInter1695,exact
+solifenacin,Solifenacin,DDInter1696,exact
+somapacitan,Somapacitan,DDInter1698,exact
+sorafenib,Sorafenib,DDInter1702,exact
+sorbitol,Sorbitol,DDInter1703,exact
+sotalol,Sotalol,DDInter1704,exact
+sparfloxacin,Sparfloxacin,DDInter1705,exact
+spectinomycin,Spectinomycin,DDInter1706,exact
+spironolacton,Spironolactone,DDInter1707,builtin_dict
+spironolactone,Spironolactone,DDInter1707,exact
+st. john's wort,St. John's Wort,DDInter1708,builtin_dict
+stavudin,Stavudine,DDInter1710,suffix_e
+stavudine,Stavudine,DDInter1710,exact
+streptokinase,Streptokinase,DDInter1712,exact
+streptomycin,Streptomycin,DDInter1713,exact
+sucralfat,Sucralfate,DDInter1717,suffix_e
+sucralfate,Sucralfate,DDInter1717,exact
+sufentanil,Sufentanil,DDInter1718,exact
+sugammadex,Sugammadex,DDInter1719,exact
+sulfadoxin,Sulfadoxine,DDInter1722,suffix_e
+sulfadoxine,Sulfadoxine,DDInter1722,exact
+sulfamethoxazol,Sulfamethoxazole,DDInter1724,suffix_e
+sulfamethoxazole,Sulfamethoxazole,DDInter1724,exact
+sulfasalazin,Sulfasalazine,DDInter1725,suffix_e
+sulfasalazine,Sulfasalazine,DDInter1725,exact
+sumatriptan,Sumatriptan,DDInter1730,exact
+sunitinib,Sunitinib,DDInter1731,exact
+sắt,Iron,DDInter975,builtin_dict
+sắt fumarat,Ferrous fumarate,DDInter725,builtin_dict
+sắt gluconat,Ferrous gluconate,DDInter726,builtin_dict
+sắt sulfat,Ferrous sulfate anhydrous,DDInter727,builtin_dict
+tacrolimus,Tacrolimus,DDInter1735,exact
+tadalafil,Tadalafil,DDInter1736,exact
+tafenoquine,Tafenoquine,DDInter1739,exact
+tamoxifen,Tamoxifen,DDInter1744,exact
+tamsulosin,Tamsulosin,DDInter1745,exact
+tazarotene,Tazarotene,DDInter1748,exact
+tegaserod,Tegaserod,DDInter1754,exact
+telbivudine,Telbivudine,DDInter1757,exact
+telmisartan,Telmisartan,DDInter1759,exact
+temazepam,Temazepam,DDInter1761,exact
+temozolomid,Temozolomide,DDInter1762,suffix_e
+temozolomide,Temozolomide,DDInter1762,exact
+tenecteplase,Tenecteplase,DDInter1764,exact
+terazosin,Terazosin,DDInter1767,exact
+terbinafin,Terbinafine,DDInter1768,suffix_e
+terbinafine,Terbinafine,DDInter1768,exact
+terbutalin,Terbutaline,DDInter1769,suffix_e
+terbutaline,Terbutaline,DDInter1769,exact
+teriparatide,Teriparatide,DDInter1772,exact
+testosteron,Testosterone,DDInter1775,suffix_e
+testosterone,Testosterone,DDInter1775,exact
+tetracain,Tetracaine,DDInter1779,suffix_e
+tetracyclin,Tetracycline,DDInter1783,suffix_e
+tetracycline,Tetracycline,DDInter1783,exact
+thalidomid,Thalidomide,DDInter1789,suffix_e
+thalidomide,Thalidomide,DDInter1789,exact
+theophyllin,Theophylline,DDInter1791,suffix_e
+theophylline,Theophylline,DDInter1791,exact
+thiabendazol,Thiabendazole,DDInter1792,suffix_e
+thiopental,Thiopental,DDInter1795,exact
+thioridazin,Thioridazine,DDInter1796,suffix_e
+thyrotropin alfa,Thyrotropin alfa,DDInter1800,exact
+ticagrelor,Ticagrelor,DDInter1802,exact
+ticarcillin,Ticarcillin,DDInter1803,exact
+ticlopidine,Ticlopidine,DDInter1804,exact
+tigecyclin,Tigecycline,DDInter1805,suffix_e
+tigecycline,Tigecycline,DDInter1805,exact
+timolol,Timolol,DDInter1809,exact
+tinidazol,Tinidazole,DDInter1811,suffix_e
+tinidazole,Tinidazole,DDInter1811,exact
+tioconazol,Tioconazole,DDInter1813,suffix_e
+tioconazole,Tioconazole,DDInter1813,exact
+tiotropium,Tiotropium,DDInter1815,exact
+tipiracil,Tipiracil,DDInter1816,exact
+tizanidin,Tizanidine,DDInter1821,suffix_e
+tizanidine,Tizanidine,DDInter1821,exact
+tobramycin,Tobramycin,DDInter1822,exact
+tocilizumab,Tocilizumab,DDInter1824,exact
+tolazolin,Tolazoline,DDInter1827,suffix_e
+tolterodin,Tolterodine,DDInter1832,suffix_e
+tolvaptan,Tolvaptan,DDInter1833,exact
+topiramat,Topiramate,DDInter1834,suffix_e
+topiramate,Topiramate,DDInter1834,exact
+topotecan,Topotecan,DDInter1835,exact
+trabectedin,Trabectedin,DDInter1840,exact
+tramadol,Tramadol,DDInter1841,exact
+trandolapril,Trandolapril,DDInter1843,exact
+tranexamic acid,Tranexamic acid,DDInter1844,exact
+trastuzumab,Trastuzumab,DDInter1846,exact
+trastuzumab emtansine,Trastuzumab emtansine,DDInter1848,exact
+travoprost,Travoprost,DDInter1849,exact
+trazodon,Trazodone,DDInter1851,suffix_e
+trazodone,Trazodone,DDInter1851,exact
+tretinoin,Tretinoin,DDInter1853,exact
+triamcinolon,Triamcinolone,DDInter1855,suffix_e
+triamcinolone,Triamcinolone,DDInter1855,exact
+triclabendazol,Triclabendazole,DDInter1863,suffix_e
+triclabendazole,Triclabendazole,DDInter1863,exact
+trifluridine,Trifluridine,DDInter1868,exact
+trihexyphenidyl,Trihexyphenidyl,DDInter1870,exact
+trimethoprim,Trimethoprim,DDInter1874,exact
+triprolidin,Triprolidine,DDInter1879,suffix_e
+triprolidine,Triprolidine,DDInter1879,exact
+triptorelin,Triptorelin,DDInter1880,exact
+tropicamid,Tropicamide,DDInter1884,suffix_e
+tropicamide,Tropicamide,DDInter1884,exact
+tryptophan,Tryptophan,DDInter1888,exact
+turmeric,Turmeric,DDInter1892,builtin_dict
+tỏi,Garlic,DDInter808,builtin_dict
+ulipristal,Ulipristal,DDInter1897,exact
+urea,Urea,DDInter1903,exact
+urofollitropin,Urofollitropin,DDInter1904,exact
+urokinase,Urokinase,DDInter1905,exact
+ursodeoxycholic acid,Ursodeoxycholic acid,DDInter1906,exact
+ustekinumab,Ustekinumab,DDInter1907,exact
+valaciclovir,Valaciclovir,DDInter1908,exact
+valerian,Valerian,DDInter1911,builtin_dict
+valganciclovir,Valganciclovir,DDInter1912,exact
+valproic acid,Valproic acid,DDInter1913,exact
+valsartan,Valsartan,DDInter1915,exact
+vancomycin,Vancomycin,DDInter1916,exact
+vardenafil,Vardenafil,DDInter1918,exact
+varenicline,Varenicline,DDInter1919,exact
+vasopressin,Vasopressin,DDInter1921,exact
+vecuronium,Vecuronium,DDInter1922,exact
+velpatasvir,Velpatasvir,DDInter1924,exact
+venetoclax,Venetoclax,DDInter1926,exact
+venlafaxin,Venlafaxine,DDInter1927,suffix_e
+venlafaxine,Venlafaxine,DDInter1927,exact
+verapamil,Verapamil,DDInter1928,exact
+vigabatrin,Vigabatrin,DDInter1933,exact
+vilanterol,Vilanterol,DDInter1934,exact
+vincristin,Vincristine,DDInter1937,suffix_e
+vincristine,Vincristine,DDInter1937,exact
+vinorelbin,Vinorelbine,DDInter1939,suffix_e
+vinorelbine,Vinorelbine,DDInter1939,exact
+vitamin a,Vitamin A,DDInter1941,exact
+vitamin b12,Cyanocobalamin,DDInter451,builtin_dict
+vitamin b6,Pyridoxine,DDInter1549,builtin_dict
+vitamin c,Ascorbic acid,DDInter124,builtin_dict
+vitamin d,Vitamin D,DDInter1942,exact
+vitamin d3,Cholecalciferol,DDInter367,builtin_dict
+vitamin e,Vitamin E,DDInter1943,exact
+vitamin pp,Nicotinamide,DDInter1289,builtin_dict
+voriconazol,Voriconazole,DDInter1946,suffix_e
+voriconazole,Voriconazole,DDInter1946,exact
+warfarin,Warfarin,DDInter1951,builtin_dict
+zanamivir,Zanamivir,DDInter1958,exact
+zidovudin,Zidovudine,DDInter1961,suffix_e
+zidovudine,Zidovudine,DDInter1961,exact
+ziprasidon,Ziprasidone,DDInter1967,suffix_e
+ziprasidone,Ziprasidone,DDInter1967,exact
+zoledronic acid,Zoledronic acid,DDInter1968,exact
+zolpidem,Zolpidem,DDInter1970,exact
+zonisamide,Zonisamide,DDInter1971,exact
+zopiclon,Zopiclone,DDInter1972,suffix_e
+zopiclone,Zopiclone,DDInter1972,exact
+đinh hương,Clove,DDInter417,builtin_dict
