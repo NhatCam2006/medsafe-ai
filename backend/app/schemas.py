@@ -103,5 +103,5 @@ class AnalyzeResponse(BaseModel):
     unmapped_warnings: list[str]
     evidence: list[EvidenceItem]
     explanation: str
-    ai_mode: str  # "gemini" | "fallback"
+    ai_mode: str  # "groq" | "fallback"
     ai_note: str = ""

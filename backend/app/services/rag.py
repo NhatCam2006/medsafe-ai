@@ -1,4 +1,4 @@
-"""RAG retrieval over local SQLite rag_chunks & FTS5 (QĐ 5948/QĐ-BYT + openFDA)."""
+"""RAG retrieval over local SQLite rag_chunks by ingredient_norm (QĐ 5948/QĐ-BYT + openFDA)."""
 
 from __future__ import annotations
 
