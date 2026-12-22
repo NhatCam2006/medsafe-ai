@@ -1,25 +1,81 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import {
   ArrowUp,
   BookOpen,
   Check,
+  Copy,
+  Download,
   Loader2,
+  LogOut,
   Menu,
+  Pencil,
   Pill,
   Plus,
+  Printer,
+  RefreshCw,
+  Search,
+  Settings,
   Square,
   Trash2,
+  Upload,
+  User,
   X,
 } from "lucide-react";
-import { analyzeDrugs, resolveFromText, verifyGoogleToken } from "./api.js";
+import {
+  analyzeDrugs,
+  getHealth,
+  resolveDrugs,
+  resolveFromText,
+  verifyGoogleToken,
+} from "./api.js";
 
 const STORAGE_PREFIX = "medsafe_sessions_v1";
+const SETTINGS_PREFIX = "medsafe_settings_v1";
 const USER_STORAGE_KEY = "medsafe_google_user_v1";
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
+const MAX_SESSIONS = 50;
+const MAX_TEXT_LENGTH = 2000;
+const MAX_DRUGS = 20;
+
+const DEFAULT_SETTINGS = {
+  includeAi: true,
+};
+
+const STARTER_EXAMPLES = [
+  {
+    title: "Kiểm tra trùng hoạt chất",
+    sub: "Panadol Extra + Efferalgan",
+    text: "Sáng uống Panadol Extra, chiều uống thêm Efferalgan 500mg",
+  },
+  {
+    title: "Tương tác tim mạch & giảm đau",
+    sub: "Warfarin + Aspirin",
+    text: "Đang uống Warfarin mỗi ngày, nay đau đầu uống thêm Aspirin 81mg",
+  },
+  {
+    title: "Thuốc Tây kết hợp Đông dược",
+    sub: "Hoạt huyết nhất nhất + Panadol",
+    text: "Uống Hoạt huyết nhất nhất với Panadol cùng lúc có sao không?",
+  },
+];
 
 function getSessionKey(user) {
   return user?.sub ? `${STORAGE_PREFIX}_${user.sub}` : `${STORAGE_PREFIX}_guest`;
+}
+
+function getSettingsKey(user) {
+  return user?.sub ? `${SETTINGS_PREFIX}_${user.sub}` : `${SETTINGS_PREFIX}_guest`;
+}
+
+function isValidSession(s) {
+  return (
+    s &&
+    typeof s === "object" &&
+    typeof s.id === "string" &&
+    typeof s.title === "string" &&
+    Array.isArray(s.messages)
+  );
 }
 
 function loadSessions(key) {
@@ -27,12 +83,36 @@ function loadSessions(key) {
     const raw = localStorage.getItem(key);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed)) {
+        const valid = parsed.filter(isValidSession);
+        if (valid.length > 0) return valid;
+      }
     }
   } catch {
     // ignore storage errors
   }
   return [makeSession()];
+}
+
+function loadSettings(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        return {
+          ...DEFAULT_SETTINGS,
+          includeAi:
+            typeof parsed.includeAi === "boolean"
+              ? parsed.includeAi
+              : DEFAULT_SETTINGS.includeAi,
+        };
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return { ...DEFAULT_SETTINGS };
 }
 
 const STATUS_LABELS = {
@@ -76,6 +156,70 @@ function getVerdict(analysis) {
   };
 }
 
+function getActiveSelectedIds(msg) {
+  const skipped = msg.skippedIndices || {};
+  const ids = [];
+  (msg.results || []).forEach((_, idx) => {
+    if (!skipped[idx] && msg.selectedIds?.[idx]) {
+      ids.push(msg.selectedIds[idx]);
+    }
+  });
+  return ids;
+}
+
+function formatAnalysisForCopy(a) {
+  const verdict = getVerdict(a);
+  const lines = [
+    `# Kết quả kiểm tra MedSafe AI`,
+    `Kết luận: ${verdict.label}`,
+    "",
+    `## Thuốc đã chọn (${a.selected_drugs.length})`,
+    ...a.selected_drugs.map(
+      (d) =>
+        `- ${d.ten_thuoc_short}${d.hoat_chat_raw ? ` (${d.hoat_chat_raw})` : ""}${
+          d.ham_luong ? ` — ${d.ham_luong}` : ""
+        }`
+    ),
+  ];
+
+  if (a.duplicate_ingredients.length > 0) {
+    lines.push("", "## Trùng hoạt chất");
+    a.duplicate_ingredients.forEach((d) => {
+      lines.push(`- ${d.ingredient}: ${d.drugs.join(", ")}`);
+    });
+  }
+
+  if (a.interactions.length > 0) {
+    lines.push("", "## Tương tác thuốc");
+    a.interactions.forEach((it) => {
+      const ml =
+        it.level === "Unknown" && it.ml_pred_level
+          ? ` [ML tham khảo: ${it.ml_pred_level} ${Math.round((it.ml_confidence || 0) * 100)}%]`
+          : "";
+      lines.push(
+        `- [${it.level}] ${it.drug_a_vn} + ${it.drug_b_vn} (${it.ingredient_a} × ${it.ingredient_b}): ${it.level_vi}${ml}`
+      );
+    });
+  }
+
+  const warnings = [...a.herbal_warnings, ...a.unmapped_warnings];
+  if (warnings.length > 0) {
+    lines.push("", "## Lưu ý thiếu dữ liệu / Đông dược");
+    warnings.forEach((w) => lines.push(`- ${w}`));
+  }
+
+  if (a.explanation) {
+    lines.push("", "## Diễn giải tiếng Việt", a.explanation);
+  }
+
+  lines.push(
+    "",
+    "---",
+    "Lưu ý: Thông tin chỉ mang tính tham khảo, không thay thế tư vấn của bác sĩ hoặc dược sĩ."
+  );
+  return lines.join("\n");
+}
+
 export default function App() {
   const [user, setUser] = useState(() => {
     try {
@@ -87,24 +231,77 @@ export default function App() {
   });
   const [authError, setAuthError] = useState("");
   const [sessions, setSessions] = useState(() => loadSessions(getSessionKey(user)));
+  const [settings, setSettings] = useState(() => loadSettings(getSettingsKey(user)));
   const [activeId, setActiveId] = useState(() => sessions[0]?.id || "");
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [busyLabel, setBusyLabel] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // Basic web features state
+  const [health, setHealth] = useState({ state: "loading", data: null });
+  const [searchQuery, setSearchQuery] = useState("");
+  const [editingSessionId, setEditingSessionId] = useState(null);
+  const [editingTitle, setEditingTitle] = useState("");
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [confirmClearAll, setConfirmClearAll] = useState(false);
+  const [importStatus, setImportStatus] = useState(null);
+  const [copiedMsgId, setCopiedMsgId] = useState("");
+  const [extraDrugInputs, setExtraDrugInputs] = useState({});
+  const [addingDrugMsgId, setAddingDrugMsgId] = useState(null);
+  const [extraDrugError, setExtraDrugError] = useState({});
+
   const threadEndRef = useRef(null);
   const abortRef = useRef(null);
   const googleBtnRef = useRef(null);
+  const importInputRef = useRef(null);
 
   const activeSession = sessions.find((s) => s.id === activeId) || sessions[0];
 
+  const checkHealth = useCallback(async () => {
+    setHealth({ state: "loading", data: null });
+    try {
+      const data = await getHealth();
+      setHealth({ state: "ok", data });
+    } catch {
+      setHealth({ state: "error", data: null });
+    }
+  }, []);
+
+  useEffect(() => {
+    checkHealth();
+  }, [checkHealth]);
+
   useEffect(() => {
     try {
-      localStorage.setItem(getSessionKey(user), JSON.stringify(sessions.slice(0, 20)));
+      localStorage.setItem(
+        getSessionKey(user),
+        JSON.stringify(sessions.slice(0, MAX_SESSIONS))
+      );
     } catch {
       // ignore quota errors
     }
   }, [sessions, user]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(getSettingsKey(user), JSON.stringify(settings));
+    } catch {
+      // ignore quota errors
+    }
+  }, [settings, user]);
+
+  useEffect(() => {
+    if (!settingsOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSettingsOpen(false);
+        setConfirmClearAll(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [settingsOpen]);
 
   useEffect(() => {
     if (!GOOGLE_CLIENT_ID || user || !googleBtnRef.current) return;
@@ -119,10 +316,14 @@ export default function App() {
           try {
             const verified = await verifyGoogleToken(resp.credential);
             localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(verified));
-            setUser(verified);
             const nextSessions = loadSessions(getSessionKey(verified));
+            const nextSettings = loadSettings(getSettingsKey(verified));
+            setUser(verified);
             setSessions(nextSessions);
+            setSettings(nextSettings);
             setActiveId(nextSessions[0]?.id || "");
+            setSearchQuery("");
+            setEditingSessionId(null);
           } catch (err) {
             setAuthError(err.message || "Đăng nhập Google thất bại.");
           }
@@ -132,7 +333,7 @@ export default function App() {
       window.google.accounts.id.renderButton(googleBtnRef.current, {
         theme: "outline",
         size: "medium",
-        width: 216,
+        width: 196,
       });
     };
     initBtn();
@@ -153,11 +354,17 @@ export default function App() {
     if (window.google?.accounts?.id) {
       window.google.accounts.id.disableAutoSelect();
     }
+    const guestSessions = loadSessions(getSessionKey(null));
+    const guestSettings = loadSettings(getSettingsKey(null));
     setUser(null);
     setAuthError("");
-    const guestSessions = loadSessions(getSessionKey(null));
     setSessions(guestSessions);
+    setSettings(guestSettings);
     setActiveId(guestSessions[0]?.id || "");
+    setSearchQuery("");
+    setEditingSessionId(null);
+    setConfirmClearAll(false);
+    setImportStatus(null);
   }
 
   useEffect(() => {
@@ -180,6 +387,9 @@ export default function App() {
 
   function handleDeleteSession(e, id) {
     e.stopPropagation();
+    if (editingSessionId === id) {
+      setEditingSessionId(null);
+    }
     setSessions((prev) => {
       const next = prev.filter((s) => s.id !== id);
       if (next.length === 0) {
@@ -190,6 +400,123 @@ export default function App() {
       if (activeId === id) setActiveId(next[0].id);
       return next;
     });
+  }
+
+  function handleStartRename(e, session) {
+    e.stopPropagation();
+    setEditingSessionId(session.id);
+    setEditingTitle(session.title);
+  }
+
+  function handleCommitRename(sessionId) {
+    const trimmed = editingTitle.trim();
+    if (trimmed) {
+      updateSession(sessionId, (s) => ({ ...s, title: trimmed }));
+    }
+    setEditingSessionId(null);
+    setEditingTitle("");
+  }
+
+  function handleCancelRename() {
+    setEditingSessionId(null);
+    setEditingTitle("");
+  }
+
+  function handleClearAllSessions() {
+    const fresh = makeSession();
+    setSessions([fresh]);
+    setActiveId(fresh.id);
+    setSearchQuery("");
+    setEditingSessionId(null);
+    setConfirmClearAll(false);
+    setImportStatus({ type: "ok", text: "Đã xóa toàn bộ lịch sử phiên của tài khoản này." });
+  }
+
+  function handleExportSessions() {
+    try {
+      const payload = {
+        app: "MedSafe AI",
+        exportedAt: new Date().toISOString(),
+        account: user?.email || "guest",
+        sessions,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.download = `medsafe-history-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setImportStatus({ type: "ok", text: `Đã xuất ${sessions.length} phiên ra tệp JSON.` });
+    } catch {
+      setImportStatus({ type: "error", text: "Không thể xuất tệp lịch sử." });
+    }
+  }
+
+  function handleImportSessions(e) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        const list = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray(parsed?.sessions)
+          ? parsed.sessions
+          : null;
+        if (!list) {
+          setImportStatus({
+            type: "error",
+            text: "Tệp JSON không đúng định dạng lịch sử MedSafe AI.",
+          });
+          return;
+        }
+        const valid = list.filter(isValidSession);
+        if (valid.length === 0) {
+          setImportStatus({
+            type: "error",
+            text: "Không tìm thấy phiên kiểm tra hợp lệ nào trong tệp.",
+          });
+          return;
+        }
+
+        setSessions((prev) => {
+          const existingIds = new Set(prev.map((s) => s.id));
+          const toAdd = valid.filter((s) => !existingIds.has(s.id));
+          // Drop untouched default empty session when importing real data
+          const base =
+            prev.length === 1 && prev[0].messages.length === 0 && toAdd.length > 0
+              ? []
+              : prev;
+          const merged = [...toAdd, ...base].slice(0, MAX_SESSIONS);
+          if (merged.length > 0) {
+            setActiveId(merged[0].id);
+          }
+          setImportStatus({
+            type: "ok",
+            text:
+              toAdd.length > 0
+                ? `Đã nhập thêm ${toAdd.length} phiên mới.`
+                : "Các phiên trong tệp đã có sẵn trong lịch sử.",
+          });
+          return merged.length > 0 ? merged : [makeSession()];
+        });
+      } catch {
+        setImportStatus({
+          type: "error",
+          text: "Không đọc được tệp JSON. Vui lòng kiểm tra lại tệp.",
+        });
+      }
+    };
+    reader.readAsText(file);
   }
 
   function handleStop() {
@@ -263,6 +590,7 @@ export default function App() {
         extractMode: data.extract_mode,
         extractedQueries: data.extracted_queries || [],
         selectedIds: defaults,
+        skippedIndices: {},
         confirmed: false,
       };
 
@@ -302,6 +630,70 @@ export default function App() {
     }));
   }
 
+  function handleToggleSkipDrug(msgId, queryIdx) {
+    updateSession(activeSession.id, (s) => ({
+      ...s,
+      messages: s.messages.map((m) => {
+        if (m.id !== msgId) return m;
+        const skipped = { ...(m.skippedIndices || {}) };
+        if (skipped[queryIdx]) {
+          delete skipped[queryIdx];
+        } else {
+          skipped[queryIdx] = true;
+        }
+        return { ...m, skippedIndices: skipped };
+      }),
+    }));
+  }
+
+  async function handleAddExtraDrug(msgId) {
+    const query = (extraDrugInputs[msgId] || "").trim();
+    if (!query || addingDrugMsgId || busy) return;
+
+    const targetId = activeSession.id;
+    setAddingDrugMsgId(msgId);
+    setExtraDrugError((prev) => ({ ...prev, [msgId]: "" }));
+
+    try {
+      const data = await resolveDrugs([query]);
+      const added = data?.results || [];
+      if (added.length === 0) {
+        setExtraDrugError((prev) => ({
+          ...prev,
+          [msgId]: "Không tìm thấy kết quả cho tên thuốc này.",
+        }));
+        return;
+      }
+
+      updateSession(targetId, (s) => ({
+        ...s,
+        messages: s.messages.map((m) => {
+          if (m.id !== msgId) return m;
+          const baseIdx = (m.results || []).length;
+          const nextSelected = { ...(m.selectedIds || {}) };
+          added.forEach((item, offset) => {
+            if (item.candidates && item.candidates.length > 0) {
+              nextSelected[baseIdx + offset] = item.candidates[0].id;
+            }
+          });
+          return {
+            ...m,
+            results: [...(m.results || []), ...added],
+            selectedIds: nextSelected,
+          };
+        }),
+      }));
+      setExtraDrugInputs((prev) => ({ ...prev, [msgId]: "" }));
+    } catch (err) {
+      setExtraDrugError((prev) => ({
+        ...prev,
+        [msgId]: err.message || "Không thể tìm thêm thuốc lúc này.",
+      }));
+    } finally {
+      setAddingDrugMsgId(null);
+    }
+  }
+
   function handleReopenResolve(msgId) {
     updateSession(activeSession.id, (s) => ({
       ...s,
@@ -313,8 +705,8 @@ export default function App() {
 
   async function handleConfirmAnalyze(msg) {
     if (busy) return;
-    const ids = Object.values(msg.selectedIds || {}).filter(Boolean);
-    if (ids.length === 0) return;
+    const ids = getActiveSelectedIds(msg);
+    if (ids.length === 0 || ids.length > MAX_DRUGS) return;
 
     const targetId = activeSession.id;
     updateSession(targetId, (s) => ({
@@ -330,7 +722,7 @@ export default function App() {
     abortRef.current = controller;
 
     try {
-      const data = await analyzeDrugs(ids, true, controller.signal);
+      const data = await analyzeDrugs(ids, settings.includeAi, controller.signal);
       const analysisMsg = {
         id: `a-${Date.now()}`,
         role: "analysis",
@@ -368,12 +760,29 @@ export default function App() {
     }
   }
 
+  async function handleCopyAnalysis(msgId, analysisData) {
+    try {
+      await navigator.clipboard.writeText(formatAnalysisForCopy(analysisData));
+      setCopiedMsgId(msgId);
+      setTimeout(() => {
+        setCopiedMsgId((curr) => (curr === msgId ? "" : curr));
+      }, 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  }
+
   function handleKeyDown(e) {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSubmitText();
     }
   }
+
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const filteredSessions = normalizedSearch
+    ? sessions.filter((s) => s.title.toLowerCase().includes(normalizedSearch))
+    : sessions;
 
   return (
     <div className="app-shell">
@@ -404,73 +813,173 @@ export default function App() {
           Phiên mới
         </button>
 
+        <div className="sidebar-search">
+          <Search size={13} strokeWidth={1.5} className="sidebar-search-icon" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Tìm phiên..."
+            aria-label="Tìm kiếm phiên kiểm tra"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              className="sidebar-search-clear"
+              aria-label="Xóa từ khóa tìm kiếm"
+              onClick={() => setSearchQuery("")}
+            >
+              <X size={12} strokeWidth={1.5} />
+            </button>
+          )}
+        </div>
+
         <div className="sidebar-scroll">
-          <div className="sidebar-label">Lịch sử</div>
+          <div className="sidebar-label">
+            Lịch sử ({filteredSessions.length})
+          </div>
           <div className="sidebar-list">
-            {sessions.map((s) => (
-              <div
-                key={s.id}
-                role="button"
-                tabIndex={0}
-                className={`sidebar-item ${s.id === activeSession.id ? "active" : ""}`}
-                onClick={() => {
-                  setActiveId(s.id);
-                  setSidebarOpen(false);
-                }}
-                onKeyDown={(e) => e.key === "Enter" && setActiveId(s.id)}
-              >
-                <span className="sidebar-item-text">{s.title}</span>
-                <span
-                  className="sidebar-item-del"
-                  title="Xóa phiên"
-                  onClick={(e) => handleDeleteSession(e, s.id)}
-                >
-                  <Trash2 size={14} strokeWidth={1.5} />
-                </span>
-              </div>
-            ))}
+            {filteredSessions.length === 0 ? (
+              <div className="sidebar-empty">Không tìm thấy phiên phù hợp.</div>
+            ) : (
+              filteredSessions.map((s) => {
+                const isEditing = editingSessionId === s.id;
+                return (
+                  <div
+                    key={s.id}
+                    role="button"
+                    tabIndex={0}
+                    className={`sidebar-item ${s.id === activeSession.id ? "active" : ""}`}
+                    onClick={() => {
+                      if (isEditing) return;
+                      setActiveId(s.id);
+                      setSidebarOpen(false);
+                    }}
+                    onKeyDown={(e) => {
+                      if (!isEditing && e.key === "Enter") setActiveId(s.id);
+                    }}
+                  >
+                    {isEditing ? (
+                      <input
+                        type="text"
+                        className="sidebar-rename-input"
+                        value={editingTitle}
+                        autoFocus
+                        onClick={(e) => e.stopPropagation()}
+                        onChange={(e) => setEditingTitle(e.target.value)}
+                        onBlur={() => handleCommitRename(s.id)}
+                        onKeyDown={(e) => {
+                          e.stopPropagation();
+                          if (e.key === "Enter") handleCommitRename(s.id);
+                          if (e.key === "Escape") handleCancelRename();
+                        }}
+                      />
+                    ) : (
+                      <>
+                        <span className="sidebar-item-text">{s.title}</span>
+                        <span className="sidebar-item-actions">
+                          <span
+                            className="sidebar-item-act"
+                            title="Đổi tên phiên"
+                            onClick={(e) => handleStartRename(e, s)}
+                          >
+                            <Pencil size={13} strokeWidth={1.5} />
+                          </span>
+                          <span
+                            className="sidebar-item-act"
+                            title="Xóa phiên"
+                            onClick={(e) => handleDeleteSession(e, s.id)}
+                          >
+                            <Trash2 size={13} strokeWidth={1.5} />
+                          </span>
+                        </span>
+                      </>
+                    )}
+                  </div>
+                );
+              })
+            )}
           </div>
         </div>
 
-        <div style={{ padding: "12px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+        <div className="sidebar-account">
           {user ? (
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              {user.picture && (
-                <img
-                  src={user.picture}
-                  alt={user.name}
-                  style={{ width: 28, height: 28, borderRadius: "50%", objectFit: "cover" }}
-                />
-              )}
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 12, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {user.name}
-                </div>
-                <div style={{ fontSize: 11, opacity: 0.6, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {user.email}
-                </div>
-              </div>
+            <div className="account-row">
               <button
                 type="button"
-                className="btn-link"
-                onClick={handleLogout}
-                style={{ fontSize: 11, flexShrink: 0 }}
+                className="account-trigger"
+                onClick={() => {
+                  setImportStatus(null);
+                  setConfirmClearAll(false);
+                  setSettingsOpen(true);
+                }}
               >
-                Thoát
+                {user.picture ? (
+                  <img src={user.picture} alt={user.name} className="account-avatar" />
+                ) : (
+                  <span className="account-avatar-fallback">
+                    <User size={14} strokeWidth={1.5} />
+                  </span>
+                )}
+                <div className="account-info">
+                  <div className="account-name">{user.name}</div>
+                  <div className="account-sub">{user.email}</div>
+                </div>
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                title="Tài khoản & Cài đặt"
+                aria-label="Mở Tài khoản và Cài đặt"
+                onClick={() => {
+                  setImportStatus(null);
+                  setConfirmClearAll(false);
+                  setSettingsOpen(true);
+                }}
+              >
+                <Settings size={15} strokeWidth={1.5} />
               </button>
             </div>
-          ) : GOOGLE_CLIENT_ID ? (
-            <div>
-              <div ref={googleBtnRef} />
-              {authError && (
-                <div style={{ fontSize: 11, color: "#f87171", marginTop: 6 }}>
-                  {authError}
+          ) : (
+            <div className="account-guest-block">
+              {GOOGLE_CLIENT_ID && (
+                <div>
+                  <div ref={googleBtnRef} className="google-btn-slot" />
+                  {authError && <div className="auth-error">{authError}</div>}
                 </div>
               )}
-            </div>
-          ) : (
-            <div style={{ fontSize: 11, opacity: 0.55 }}>
-              Chế độ khách (chưa cấu hình Google Login)
+              <div className="account-row">
+                <button
+                  type="button"
+                  className="account-trigger"
+                  onClick={() => {
+                    setImportStatus(null);
+                    setConfirmClearAll(false);
+                    setSettingsOpen(true);
+                  }}
+                >
+                  <span className="account-avatar-fallback">
+                    <User size={14} strokeWidth={1.5} />
+                  </span>
+                  <div className="account-info">
+                    <div className="account-name">Chế độ khách</div>
+                    <div className="account-sub">Tài khoản & Cài đặt</div>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  title="Tài khoản & Cài đặt"
+                  aria-label="Mở Tài khoản và Cài đặt"
+                  onClick={() => {
+                    setImportStatus(null);
+                    setConfirmClearAll(false);
+                    setSettingsOpen(true);
+                  }}
+                >
+                  <Settings size={15} strokeWidth={1.5} />
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -489,6 +998,36 @@ export default function App() {
             </button>
             <div className="topbar-title">{activeSession.title}</div>
           </div>
+
+          <div className="topbar-right">
+            {health.state === "loading" && (
+              <span className="health-pill" title="Máy chủ miễn phí có thể mất ~30 giây để khởi động lại">
+                <span className="status-sq muted" />
+                Đang kết nối...
+              </span>
+            )}
+            {health.state === "ok" && (
+              <span
+                className="health-pill ok"
+                title={`VN Drugs: ${health.data?.vn_drugs?.toLocaleString() || 0} · DDInter pairs: ${health.data?.ddinter_pairs?.toLocaleString() || 0}`}
+              >
+                <span className="status-sq ok" />
+                Sẵn sàng
+              </span>
+            )}
+            {health.state === "error" && (
+              <button
+                type="button"
+                className="health-pill error"
+                onClick={checkHealth}
+                title="Bấm để kết nối lại máy chủ"
+              >
+                <span className="status-sq error" />
+                Mất kết nối
+                <RefreshCw size={11} strokeWidth={1.5} />
+              </button>
+            )}
+          </div>
         </header>
 
         <div className="thread-scroll">
@@ -499,6 +1038,21 @@ export default function App() {
                 <p>
                   Nhập danh sách thuốc hoặc mô tả tự nhiên bằng tiếng Việt (ví dụ: &ldquo;sáng uống 2 viên Panadol Extra với Warfarin&rdquo;). Hệ thống tự tách tên thuốc, kiểm tra trùng hoạt chất và tương tác cặp.
                 </p>
+
+                <div className="starter-grid">
+                  {STARTER_EXAMPLES.map((ex, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      className="starter-card"
+                      disabled={busy}
+                      onClick={() => handleSubmitText(ex.text)}
+                    >
+                      <span className="starter-title">{ex.title}</span>
+                      <span className="starter-sub">{ex.sub}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 
@@ -530,7 +1084,11 @@ export default function App() {
               }
 
               if (msg.role === "resolve") {
-                const selectedCount = Object.values(msg.selectedIds || {}).filter(Boolean).length;
+                const activeIds = getActiveSelectedIds(msg);
+                const selectedCount = activeIds.length;
+                const overLimit = selectedCount > MAX_DRUGS;
+                const isAddingThis = addingDrugMsgId === msg.id;
+
                 return (
                   <div key={msg.id} className="msg-assistant">
                     <div className="section-bar">
@@ -550,7 +1108,7 @@ export default function App() {
                           </span>
                           <button
                             type="button"
-                            className="btn-link"
+                            className="btn-link no-print"
                             onClick={() => handleReopenResolve(msg.id)}
                           >
                             Đổi lựa chọn
@@ -560,71 +1118,128 @@ export default function App() {
                     ) : (
                       <div className="hairline-panel">
                         <div className="resolve-list">
-                          {msg.results.map((item, qIdx) => (
-                            <div key={qIdx} className="resolve-block">
-                              <div className="resolve-block-head">
-                                <span className="resolve-query">"{item.query}"</span>
-                                <span
-                                  className={`tag ${
-                                    item.status === "exact"
-                                      ? "tag-quiet"
-                                      : item.status === "not_found"
-                                      ? "tag-solid"
-                                      : "tag-outline"
-                                  }`}
-                                >
-                                  {STATUS_LABELS[item.status] || item.status}
-                                </span>
-                              </div>
-                              <div className="resolve-msg">{item.message}</div>
-
-                              <div className="cand-list">
-                                {item.candidates.map((cand) => {
-                                  const isSelected = msg.selectedIds?.[qIdx] === cand.id;
-                                  return (
-                                    <label
-                                      key={cand.id}
-                                      className={`cand-row ${isSelected ? "selected" : ""}`}
+                          {msg.results.map((item, qIdx) => {
+                            const isSkipped = Boolean(msg.skippedIndices?.[qIdx]);
+                            return (
+                              <div
+                                key={qIdx}
+                                className={`resolve-block ${isSkipped ? "skipped" : ""}`}
+                              >
+                                <div className="resolve-block-head">
+                                  <span className="resolve-query">"{item.query}"</span>
+                                  <div className="resolve-head-right">
+                                    <span
+                                      className={`tag ${
+                                        item.status === "exact"
+                                          ? "tag-quiet"
+                                          : item.status === "not_found"
+                                          ? "tag-solid"
+                                          : "tag-outline"
+                                      }`}
                                     >
-                                      <input
-                                        type="radio"
-                                        name={`${msg.id}-${qIdx}`}
-                                        checked={isSelected}
-                                        onChange={() =>
-                                          handleSelectCandidate(msg.id, qIdx, cand.id)
-                                        }
-                                      />
-                                      <div style={{ flex: 1, minWidth: 0 }}>
-                                        <div className="cand-title">
-                                          <span>{cand.ten_thuoc_short}</span>
-                                          {cand.is_herbal && (
-                                            <span className="tag tag-outline">Đông dược</span>
-                                          )}
-                                          {cand.is_het_han && (
-                                            <span className="tag tag-quiet">Hết hạn SĐK</span>
-                                          )}
-                                        </div>
-                                        <div className="cand-sub">
-                                          {cand.hoat_chat_raw || "Không rõ hoạt chất"}
-                                          {cand.ham_luong ? ` · ${cand.ham_luong}` : ""}
-                                        </div>
-                                      </div>
-                                    </label>
-                                  );
-                                })}
+                                      {STATUS_LABELS[item.status] || item.status}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      className="btn-link"
+                                      onClick={() => handleToggleSkipDrug(msg.id, qIdx)}
+                                    >
+                                      {isSkipped ? "Khôi phục" : "Bỏ qua"}
+                                    </button>
+                                  </div>
+                                </div>
+
+                                {!isSkipped && (
+                                  <>
+                                    <div className="resolve-msg">{item.message}</div>
+                                    <div className="cand-list">
+                                      {item.candidates.map((cand) => {
+                                        const isSelected = msg.selectedIds?.[qIdx] === cand.id;
+                                        return (
+                                          <label
+                                            key={cand.id}
+                                            className={`cand-row ${isSelected ? "selected" : ""}`}
+                                          >
+                                            <input
+                                              type="radio"
+                                              name={`${msg.id}-${qIdx}`}
+                                              checked={isSelected}
+                                              onChange={() =>
+                                                handleSelectCandidate(msg.id, qIdx, cand.id)
+                                              }
+                                            />
+                                            <div style={{ flex: 1, minWidth: 0 }}>
+                                              <div className="cand-title">
+                                                <span>{cand.ten_thuoc_short}</span>
+                                                {cand.is_herbal && (
+                                                  <span className="tag tag-outline">Đông dược</span>
+                                                )}
+                                                {cand.is_het_han && (
+                                                  <span className="tag tag-quiet">Hết hạn SĐK</span>
+                                                )}
+                                              </div>
+                                              <div className="cand-sub">
+                                                {cand.hoat_chat_raw || "Không rõ hoạt chất"}
+                                                {cand.ham_luong ? ` · ${cand.ham_luong}` : ""}
+                                              </div>
+                                            </div>
+                                          </label>
+                                        );
+                                      })}
+                                    </div>
+                                  </>
+                                )}
                               </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
+
+                        <div className="add-drug-bar no-print">
+                          <input
+                            type="text"
+                            value={extraDrugInputs[msg.id] || ""}
+                            disabled={busy || isAddingThis}
+                            placeholder="Thiếu thuốc? Nhập thêm tên thuốc..."
+                            onChange={(e) =>
+                              setExtraDrugInputs((prev) => ({
+                                ...prev,
+                                [msg.id]: e.target.value,
+                              }))
+                            }
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                handleAddExtraDrug(msg.id);
+                              }
+                            }}
+                          />
+                          <button
+                            type="button"
+                            className="btn-link"
+                            disabled={
+                              busy ||
+                              isAddingThis ||
+                              !(extraDrugInputs[msg.id] || "").trim()
+                            }
+                            onClick={() => handleAddExtraDrug(msg.id)}
+                          >
+                            {isAddingThis ? "Đang tìm..." : "+ Thêm thuốc"}
+                          </button>
+                        </div>
+                        {extraDrugError[msg.id] && (
+                          <div className="inline-error">{extraDrugError[msg.id]}</div>
+                        )}
 
                         <div className="card-actions">
                           <span className="resolve-msg mono" style={{ marginBottom: 0 }}>
-                            ĐÃ CHỌN {selectedCount} THUỐC
+                            {overLimit
+                              ? `VƯỢT GIỚI HẠN (${selectedCount}/${MAX_DRUGS} THUỐC)`
+                              : `ĐÃ CHỌN ${selectedCount} THUỐC`}
                           </span>
                           <button
                             type="button"
                             className="btn-primary"
-                            disabled={busy || selectedCount === 0}
+                            disabled={busy || selectedCount === 0 || overLimit}
                             onClick={() => handleConfirmAnalyze(msg)}
                           >
                             <Check size={14} strokeWidth={1.5} />
@@ -641,6 +1256,7 @@ export default function App() {
                 const a = msg.data;
                 const verdict = getVerdict(a);
                 const missingCount = a.herbal_warnings.length + a.unmapped_warnings.length;
+                const isCopied = copiedMsgId === msg.id;
 
                 return (
                   <div key={msg.id} className="msg-assistant">
@@ -731,6 +1347,34 @@ export default function App() {
                       <ReactMarkdown>{a.explanation}</ReactMarkdown>
                     </div>
 
+                    <div className="analysis-actions no-print">
+                      <button
+                        type="button"
+                        className="btn-link btn-with-icon"
+                        onClick={() => handleCopyAnalysis(msg.id, a)}
+                      >
+                        {isCopied ? (
+                          <>
+                            <Check size={12} strokeWidth={1.5} />
+                            Đã sao chép
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={12} strokeWidth={1.5} />
+                            Sao chép kết quả
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-link btn-with-icon"
+                        onClick={() => window.print()}
+                      >
+                        <Printer size={12} strokeWidth={1.5} />
+                        In / Lưu PDF
+                      </button>
+                    </div>
+
                     {a.evidence.length > 0 && (
                       <details className="evidence-drawer">
                         <summary>
@@ -757,8 +1401,9 @@ export default function App() {
 
               return null;
             })}
+
             {busy && (
-              <div className="busy-pill-card">
+              <div className="busy-pill-card no-print">
                 <svg className="cap-svg" viewBox="0 0 280 90" aria-hidden="true">
                   <defs>
                     <linearGradient id="silverGrad" x1="0" y1="0" x2="0" y2="1">
@@ -803,6 +1448,7 @@ export default function App() {
           <div className="composer-box">
             <textarea
               rows={1}
+              maxLength={MAX_TEXT_LENGTH}
               value={input}
               disabled={busy}
               onChange={(e) => setInput(e.target.value)}
@@ -824,6 +1470,11 @@ export default function App() {
                   <>
                     <span className="keycap">ENTER</span> gửi ·{" "}
                     <span className="keycap">SHIFT</span> + <span className="keycap">ENTER</span> xuống dòng
+                    {input.length > 1500 && (
+                      <span className="mono">
+                        {" "}· {input.length}/{MAX_TEXT_LENGTH}
+                      </span>
+                    )}
                   </>
                 )}
               </span>
@@ -855,6 +1506,178 @@ export default function App() {
           </div>
         </div>
       </main>
+
+      {settingsOpen && (
+        <div
+          className="modal-backdrop"
+          onClick={() => {
+            setSettingsOpen(false);
+            setConfirmClearAll(false);
+          }}
+        >
+          <div
+            className="modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="settings-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-head">
+              <div id="settings-modal-title" className="modal-title">
+                Tài khoản & Cài đặt
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Đóng"
+                onClick={() => {
+                  setSettingsOpen(false);
+                  setConfirmClearAll(false);
+                }}
+              >
+                <X size={16} strokeWidth={1.5} />
+              </button>
+            </div>
+
+            <div className="modal-body">
+              <section className="modal-section">
+                <div className="section-kicker">01 // Tài khoản</div>
+                {user ? (
+                  <div className="modal-account-card">
+                    <div className="modal-account-left">
+                      {user.picture ? (
+                        <img
+                          src={user.picture}
+                          alt={user.name}
+                          className="account-avatar lg"
+                        />
+                      ) : (
+                        <span className="account-avatar-fallback lg">
+                          <User size={16} strokeWidth={1.5} />
+                        </span>
+                      )}
+                      <div>
+                        <div className="account-name">{user.name}</div>
+                        <div className="account-sub">{user.email}</div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-link btn-with-icon"
+                      onClick={handleLogout}
+                    >
+                      <LogOut size={12} strokeWidth={1.5} />
+                      Đăng xuất
+                    </button>
+                  </div>
+                ) : (
+                  <div className="modal-account-card">
+                    <div className="modal-account-left">
+                      <span className="account-avatar-fallback lg">
+                        <User size={16} strokeWidth={1.5} />
+                      </span>
+                      <div>
+                        <div className="account-name">Chế độ khách</div>
+                        <div className="account-sub">
+                          Chưa đăng nhập Google (có thể đăng nhập ở thanh bên)
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <p className="modal-note">
+                  Đang lưu <span className="mono">{sessions.length}</span> phiên kiểm tra cục bộ trên trình duyệt này (tách riêng theo từng tài khoản Google/Khách).
+                </p>
+              </section>
+
+              <section className="modal-section">
+                <div className="section-kicker">02 // Phân tích</div>
+                <label className="setting-toggle">
+                  <div>
+                    <div className="setting-label">Diễn giải tiếng Việt bằng AI</div>
+                    <div className="setting-desc">
+                      Tắt để trả kết quả tóm tắt trực tiếp từ dữ liệu nhanh hơn, không gọi Groq AI.
+                    </div>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={settings.includeAi}
+                    onChange={(e) =>
+                      setSettings((prev) => ({
+                        ...prev,
+                        includeAi: e.target.checked,
+                      }))
+                    }
+                  />
+                </label>
+              </section>
+
+              <section className="modal-section">
+                <div className="section-kicker">03 // Dữ liệu phiên</div>
+                <div className="modal-data-actions">
+                  <button
+                    type="button"
+                    className="btn-link btn-with-icon"
+                    onClick={handleExportSessions}
+                  >
+                    <Download size={12} strokeWidth={1.5} />
+                    Xuất JSON
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-link btn-with-icon"
+                    onClick={() => importInputRef.current?.click()}
+                  >
+                    <Upload size={12} strokeWidth={1.5} />
+                    Nhập JSON
+                  </button>
+                  <input
+                    ref={importInputRef}
+                    type="file"
+                    accept="application/json,.json"
+                    style={{ display: "none" }}
+                    onChange={handleImportSessions}
+                  />
+
+                  {!confirmClearAll ? (
+                    <button
+                      type="button"
+                      className="btn-link btn-danger btn-with-icon"
+                      onClick={() => setConfirmClearAll(true)}
+                    >
+                      <Trash2 size={12} strokeWidth={1.5} />
+                      Xóa toàn bộ lịch sử
+                    </button>
+                  ) : (
+                    <div className="confirm-inline">
+                      <button
+                        type="button"
+                        className="btn-link btn-danger-solid"
+                        onClick={handleClearAllSessions}
+                      >
+                        Xác nhận xóa hết
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-link"
+                        onClick={() => setConfirmClearAll(false)}
+                      >
+                        Hủy
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {importStatus && (
+                  <div className={`modal-status ${importStatus.type}`}>
+                    {importStatus.text}
+                  </div>
+                )}
+              </section>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
