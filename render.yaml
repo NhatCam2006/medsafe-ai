@@ -16,3 +16,21 @@ services:
         value: openai/gpt-oss-120b
       - key: GOOGLE_CLIENT_ID
         sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://medsafe-ai-self.vercel.app
+      - key: APP_BASE_URL
+        value: https://medsafe-ai-self.vercel.app
+      - key: DEMO_BILLING_ENABLED
+        value: "true"
+      - key: SEPAY_BANK_CODE
+        sync: false
+      - key: SEPAY_ACCOUNT_NUMBER
+        sync: false
+      - key: SEPAY_ACCOUNT_NAME
+        sync: false
+      - key: SEPAY_WEBHOOK_API_KEY
+        sync: false

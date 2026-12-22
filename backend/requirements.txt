@@ -7,3 +7,6 @@ pytest
 httpx
 google-auth
 requests
+psycopg[binary]
+PyJWT
+tzdata
