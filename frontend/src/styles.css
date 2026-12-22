@@ -1237,8 +1237,18 @@ body {
 }
 
 .google-btn-slot {
-  display: flex;
+  display: inline-flex;
   justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  color-scheme: light;
+  line-height: 0;
+}
+
+.google-btn-slot iframe {
+  display: block;
 }
 
 .auth-error {

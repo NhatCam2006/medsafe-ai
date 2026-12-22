@@ -26,9 +26,10 @@ export default function LoginModal({
       btnSlotRef.current.innerHTML = "";
       const isDark = document.documentElement.dataset.theme !== "light";
       window.google.accounts.id.renderButton(btnSlotRef.current, {
+        type: "icon",
         theme: isDark ? "filled_black" : "outline",
         size: "large",
-        width: 280,
+        shape: "circle",
       });
     };
     render();
