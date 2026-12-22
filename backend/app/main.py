@@ -5,11 +5,13 @@ from __future__ import annotations
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import GROQ_API_KEY, GROQ_REPORT_MODEL
+from app.config import GOOGLE_CLIENT_ID, GROQ_API_KEY, GROQ_REPORT_MODEL
 from app.db import get_conn
 from app.schemas import (
     AnalyzeRequest,
     AnalyzeResponse,
+    GoogleAuthRequest,
+    GoogleUserResponse,
     HealthResponse,
     ResolveRequest,
     ResolveResponse,
@@ -48,6 +50,36 @@ def health() -> HealthResponse:
         rag_chunks=rag_chunks,
         ai_configured=bool(GROQ_API_KEY),
         ai_model=GROQ_REPORT_MODEL,
+    )
+
+
+@app.post("/api/auth/google", response_model=GoogleUserResponse)
+def auth_google(req: GoogleAuthRequest) -> GoogleUserResponse:
+    if not GOOGLE_CLIENT_ID:
+        raise HTTPException(
+            status_code=503,
+            detail="Backend chưa cấu hình GOOGLE_CLIENT_ID.",
+        )
+    try:
+        from google.auth.transport import requests as google_requests
+        from google.oauth2 import id_token
+
+        info = id_token.verify_oauth2_token(
+            req.credential,
+            google_requests.Request(),
+            GOOGLE_CLIENT_ID,
+        )
+    except Exception as exc:
+        raise HTTPException(
+            status_code=401,
+            detail=f"Token Google không hợp lệ: {exc}",
+        ) from exc
+
+    return GoogleUserResponse(
+        sub=str(info.get("sub", "")),
+        email=str(info.get("email", "")),
+        name=str(info.get("name") or info.get("email") or "User"),
+        picture=str(info.get("picture") or ""),
     )
 
 

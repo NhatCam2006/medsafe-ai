@@ -38,3 +38,23 @@ export async function analyzeDrugs(drugIds, includeAi = true, signal) {
   if (!res.ok) throw new Error("Lỗi khi phân tích tương tác thuốc");
   return res.json();
 }
+
+export async function verifyGoogleToken(credential, signal) {
+  const res = await fetch(`${API_BASE}/auth/google`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ credential }),
+    signal,
+  });
+  if (!res.ok) {
+    let detail = "Đăng nhập Google thất bại";
+    try {
+      const err = await res.json();
+      if (err?.detail) detail = err.detail;
+    } catch {
+      // ignore json parse error
+    }
+    throw new Error(detail);
+  }
+  return res.json();
+}

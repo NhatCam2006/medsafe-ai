@@ -12,9 +12,28 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { analyzeDrugs, resolveFromText } from "./api.js";
+import { analyzeDrugs, resolveFromText, verifyGoogleToken } from "./api.js";
 
-const STORAGE_KEY = "medsafe_sessions_v1";
+const STORAGE_PREFIX = "medsafe_sessions_v1";
+const USER_STORAGE_KEY = "medsafe_google_user_v1";
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
+
+function getSessionKey(user) {
+  return user?.sub ? `${STORAGE_PREFIX}_${user.sub}` : `${STORAGE_PREFIX}_guest`;
+}
+
+function loadSessions(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return [makeSession()];
+}
 
 const STATUS_LABELS = {
   exact: "EXACT",
@@ -58,18 +77,16 @@ function getVerdict(analysis) {
 }
 
 export default function App() {
-  const [sessions, setSessions] = useState(() => {
+  const [user, setUser] = useState(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
+      const raw = localStorage.getItem(USER_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
     } catch {
-      // ignore storage errors
+      return null;
     }
-    return [makeSession()];
   });
+  const [authError, setAuthError] = useState("");
+  const [sessions, setSessions] = useState(() => loadSessions(getSessionKey(user)));
   const [activeId, setActiveId] = useState(() => sessions[0]?.id || "");
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -77,16 +94,71 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const threadEndRef = useRef(null);
   const abortRef = useRef(null);
+  const googleBtnRef = useRef(null);
 
   const activeSession = sessions.find((s) => s.id === activeId) || sessions[0];
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions.slice(0, 20)));
+      localStorage.setItem(getSessionKey(user), JSON.stringify(sessions.slice(0, 20)));
     } catch {
       // ignore quota errors
     }
-  }, [sessions]);
+  }, [sessions, user]);
+
+  useEffect(() => {
+    if (!GOOGLE_CLIENT_ID || user || !googleBtnRef.current) return;
+    let cancelled = false;
+    const initBtn = () => {
+      if (cancelled || !window.google?.accounts?.id || !googleBtnRef.current) return;
+      window.google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: async (resp) => {
+          if (!resp?.credential) return;
+          setAuthError("");
+          try {
+            const verified = await verifyGoogleToken(resp.credential);
+            localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(verified));
+            setUser(verified);
+            const nextSessions = loadSessions(getSessionKey(verified));
+            setSessions(nextSessions);
+            setActiveId(nextSessions[0]?.id || "");
+          } catch (err) {
+            setAuthError(err.message || "Đăng nhập Google thất bại.");
+          }
+        },
+      });
+      googleBtnRef.current.innerHTML = "";
+      window.google.accounts.id.renderButton(googleBtnRef.current, {
+        theme: "outline",
+        size: "medium",
+        width: 216,
+      });
+    };
+    initBtn();
+    const timer = setInterval(() => {
+      if (window.google?.accounts?.id) {
+        initBtn();
+        clearInterval(timer);
+      }
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [user]);
+
+  function handleLogout() {
+    localStorage.removeItem(USER_STORAGE_KEY);
+    if (window.google?.accounts?.id) {
+      window.google.accounts.id.disableAutoSelect();
+    }
+    setUser(null);
+    setAuthError("");
+    const guestSessions = loadSessions(getSessionKey(null));
+    setSessions(guestSessions);
+    setActiveId(guestSessions[0]?.id || "");
+  }
 
   useEffect(() => {
     threadEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -358,6 +430,49 @@ export default function App() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div style={{ padding: "12px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+          {user ? (
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              {user.picture && (
+                <img
+                  src={user.picture}
+                  alt={user.name}
+                  style={{ width: 28, height: 28, borderRadius: "50%", objectFit: "cover" }}
+                />
+              )}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 12, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  {user.name}
+                </div>
+                <div style={{ fontSize: 11, opacity: 0.6, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  {user.email}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn-link"
+                onClick={handleLogout}
+                style={{ fontSize: 11, flexShrink: 0 }}
+              >
+                Thoát
+              </button>
+            </div>
+          ) : GOOGLE_CLIENT_ID ? (
+            <div>
+              <div ref={googleBtnRef} />
+              {authError && (
+                <div style={{ fontSize: 11, color: "#f87171", marginTop: 6 }}>
+                  {authError}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div style={{ fontSize: 11, opacity: 0.55 }}>
+              Chế độ khách (chưa cấu hình Google Login)
+            </div>
+          )}
         </div>
       </aside>
 

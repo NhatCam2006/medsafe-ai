@@ -105,3 +105,14 @@ class AnalyzeResponse(BaseModel):
     explanation: str
     ai_mode: str  # "groq" | "fallback"
     ai_note: str = ""
+
+
+class GoogleAuthRequest(BaseModel):
+    credential: str = Field(..., min_length=10)
+
+
+class GoogleUserResponse(BaseModel):
+    sub: str
+    email: str
+    name: str
+    picture: str = ""

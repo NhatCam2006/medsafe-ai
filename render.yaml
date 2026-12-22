@@ -14,3 +14,5 @@ services:
         value: openai/gpt-oss-20b
       - key: GROQ_REPORT_MODEL
         value: openai/gpt-oss-120b
+      - key: GOOGLE_CLIENT_ID
+        sync: false

@@ -5,3 +5,4 @@ rapidfuzz
 python-dotenv
 pytest
 httpx
+google-auth
